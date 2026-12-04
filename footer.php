@@ -49,7 +49,11 @@ if ( empty( $footer_logo_url ) ) {
 	}
 }
 
-if ( empty( $footer_logo_url ) && get_theme_mod( 'custom_logo' ) ) {
+if ( apply_filters( 'custom_theme_force_brand_logo', true ) ) {
+	$footer_logo_url = ''; // brand logo from the theme (see header.php for the opt-out filter)
+}
+
+if ( empty( $footer_logo_url ) && get_theme_mod( 'custom_logo' ) && ! apply_filters( 'custom_theme_force_brand_logo', true ) ) {
 	$footer_logo_url = wp_get_attachment_image_url( get_theme_mod( 'custom_logo' ), 'full' );
 }
 

@@ -93,23 +93,25 @@ $signature_text = get_sub_field( 'signature_text' );
 		
 		<div class="sarathi-instagram-right">
 			<?php
-			// Real posts come from a feed plugin. Prefer "Demo Instagram Feed" ([ust_instagram_feed], Graph API),
-			// else Smash Balloon "Instagram Feed" ([instagram-feed]); print nothing if neither is active.
-			$sal_feed_shortcode = '';
+			// Real posts come from a feed plugin. Try each active plugin in turn and use the first one that actually
+			// prints something: "Demo Instagram Feed" ([ust_instagram_feed], Graph API) then Smash Balloon
+			// "Instagram Feed" ([instagram-feed]). Printing nothing when neither has posts avoids an empty frame.
+			$sal_feed_html = '';
 			if ( shortcode_exists( 'ust_instagram_feed' ) ) {
-				$sal_feed_shortcode = '[ust_instagram_feed mode="latest" count="8" carousel="yes" autoplay="no" show_caption="no"]';
-			} elseif ( shortcode_exists( 'instagram-feed' ) ) {
+				$sal_feed_html = do_shortcode( '[ust_instagram_feed mode="latest" count="8" carousel="yes" autoplay="no" show_caption="no"]' );
+			}
+			if ( '' === trim( wp_strip_all_tags( $sal_feed_html, true ) ) && false === strpos( $sal_feed_html, '<img' ) && shortcode_exists( 'instagram-feed' ) ) {
 				// Use the first feed that actually exists instead of a hard-coded ID (a missing ID prints "No feed with the ID 1 found").
 				global $wpdb;
 				$sal_prev_suppress = $wpdb->suppress_errors( true ); // the table may not exist on every site
 				$sal_sbi_feed_id   = (int) $wpdb->get_var( "SELECT id FROM {$wpdb->prefix}sbi_feeds ORDER BY id ASC LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 				$wpdb->suppress_errors( $sal_prev_suppress );
-				$sal_feed_shortcode = $sal_sbi_feed_id ? '[instagram-feed feed=' . $sal_sbi_feed_id . ']' : '[instagram-feed]';
+				$sal_feed_html = do_shortcode( $sal_sbi_feed_id ? '[instagram-feed feed=' . $sal_sbi_feed_id . ']' : '[instagram-feed]' );
 			}
-			if ( '' !== $sal_feed_shortcode ) :
+			if ( '' !== trim( $sal_feed_html ) ) :
 				?>
 			<div class="sarathi-instagram-feed-wrapper">
-				<?php echo do_shortcode( $sal_feed_shortcode ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+				<?php echo $sal_feed_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
 			<?php endif; ?>
 		</div>
