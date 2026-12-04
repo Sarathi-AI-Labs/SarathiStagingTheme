@@ -342,3 +342,28 @@ body .sarathi-btn-instagram:hover { background: var(--sal-orange-400) !important
 .sarathi-instagram-feed-wrapper .ust-ig-dot { background: var(--sal-cyan-200); }
 .sarathi-instagram-feed-wrapper .ust-ig-dot.is-active { background: var(--sal-orange); }
 @media (max-width: 767px) { .sarathi-instagram-feed-wrapper .ust-instagram-feed { padding-inline: 44px; } }
+
+/* ==========================================================================
+   Hero background: clearly visible but never competing with the text (owner request, 2026-12-05).
+   Watermark 5% -> 13%, stronger cyan/orange glow, waves and a soft vertical tint. Text colours are kept dark enough
+   that headline contrast stays >= 4.5:1 on the strongest part of the glow.
+   ========================================================================== */
+.sarathi-hero-banner.layout-default { background: linear-gradient(180deg, #e9f8fc 0%, #f4fbfd 55%, #ffffff 100%) !important; }
+.sarathi-hero-banner .sarathi-hero-radial-glow {
+	left: 0 !important; top: 0 !important; transform: none !important; width: 100% !important; max-width: none !important; height: 100% !important;
+	background:
+		radial-gradient(48% 56% at 26% 36%, rgb(7 182 213 / .22), transparent 70%),
+		radial-gradient(36% 42% at 80% 60%, rgb(248 113 3 / .14), transparent 70%),
+		radial-gradient(70% 38% at 50% 100%, rgb(7 182 213 / .12), transparent 72%) !important;
+}
+.sarathi-hero-banner .sarathi-hero-floating-logo-wrap { opacity: .13 !important; width: min(78vw, 840px) !important; }
+@media (max-width: 767px) { .sarathi-hero-banner .sarathi-hero-floating-logo-wrap { opacity: .11 !important; width: 96vw !important; } }
+.sarathi-hero-wave-svg path { stroke-opacity: .5 !important; }
+.sarathi-hero-wave-svg path:nth-of-type(1) { fill-opacity: .16 !important; }
+.sarathi-hero-wave-svg path:nth-of-type(2) { fill-opacity: .2 !important; }
+.sarathi-hero-banner .sarathi-hero-gradient-text .sarathi-hero-line { background: linear-gradient(90deg, #035a69, #047386) !important; -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent; }
+.sarathi-hero-banner .sarathi-hero-description { color: #2b4650; }
+
+/* Show only the circular emblem of the watermark: the logo's own "SARATHI AI LABS" wordmark would print behind the hero text */
+.sarathi-hero-banner .sarathi-hero-floating-logo { clip-path: inset(0 0 25% 0); }
+.sarathi-hero-banner .sarathi-hero-floating-logo-wrap { top: 48% !important; }
