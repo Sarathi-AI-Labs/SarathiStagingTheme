@@ -305,3 +305,12 @@ body .cards-grid--minimal .cards-grid__item-title { text-align: left !important;
 body .cards-grid--minimal .cards-grid__item-desc { text-align: left !important; margin: 0; }
 body .cards-grid--minimal .cards-grid__item { padding: 48px 22px 26px !important; }
 body .cards-grid--minimal .cards-grid__item:hover { transform: translateY(-3px); }
+
+/* Blog empty state (the theme had no styles for it, so its inline SVG rendered at full width) */
+.sarathi-blog-no-results { max-width: 520px; margin: clamp(32px, 6vw, 72px) auto; padding: clamp(24px, 4vw, 40px); text-align: center;
+	background: var(--sal-surface); border: 1px solid var(--sal-line); border-radius: var(--sal-radius); box-shadow: var(--sal-shadow-1); }
+.sarathi-blog-no-results__icon { display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin-bottom: 16px;
+	border-radius: 50%; background: var(--sal-cyan-50); color: var(--sal-cyan-700); }
+.sarathi-blog-no-results__icon svg, .sarathi-blog-no-results svg { width: 32px !important; height: 32px !important; max-width: 32px; flex: none; }
+.sarathi-blog-no-results h2 { margin: 0 0 8px; font-size: 1.5rem; color: var(--sal-ink); }
+.sarathi-blog-no-results p { margin: 0 0 20px; color: #3f5a64; line-height: 1.6; }

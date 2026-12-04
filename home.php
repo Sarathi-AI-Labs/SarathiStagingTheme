@@ -115,23 +115,28 @@ $archive_render = custom_theme_render_archive_flexible_content( 'blog' );
 				</div>
 
 			<?php else : ?>
-				<div class="sarathi-blog-no-results">
-					<div class="sarathi-blog-no-results__icon">
-						<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-							stroke-linejoin="round">
+				<?php $sal_filtering = ! empty( $search_query ) || ! empty( $current_cat_id ); ?>
+				<div class="sarathi-blog-no-results" role="status">
+					<div class="sarathi-blog-no-results__icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+							stroke-linejoin="round" focusable="false">
 							<circle cx="11" cy="11" r="8"></circle>
 							<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
 						</svg>
 					</div>
-					<h2>
-						<?php esc_html_e( 'No Articles Found', 'custom-theme' ); ?>
-					</h2>
-					<p>
-						<?php esc_html_e( 'We couldn\'t find any articles matching your search criteria. Try adjusting your search term or category filter.', 'custom-theme' ); ?>
-					</p>
-					<a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="sarathi-btn sarathi-btn-primary">
-						<?php esc_html_e( 'Reset Filters', 'custom-theme' ); ?>
-					</a>
+					<?php if ( $sal_filtering ) : ?>
+						<h2><?php esc_html_e( 'No Articles Found', 'custom-theme' ); ?></h2>
+						<p><?php esc_html_e( 'We couldn\'t find any articles matching your search criteria. Try adjusting your search term or category filter.', 'custom-theme' ); ?></p>
+						<a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="sarathi-btn sarathi-btn-primary">
+							<?php esc_html_e( 'Reset Filters', 'custom-theme' ); ?>
+						</a>
+					<?php else : ?>
+						<h2><?php esc_html_e( 'No articles published yet', 'custom-theme' ); ?></h2>
+						<p><?php esc_html_e( 'New articles will appear here. In the meantime, you can get in touch with us.', 'custom-theme' ); ?></p>
+						<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="sarathi-btn sarathi-btn-primary">
+							<?php esc_html_e( 'Contact us', 'custom-theme' ); ?>
+						</a>
+					<?php endif; ?>
 				</div>
 			<?php endif; ?>
 
