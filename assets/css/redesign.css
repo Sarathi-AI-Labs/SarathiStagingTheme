@@ -267,10 +267,26 @@ html:root { --sarathi-primary: #047386; --sarathi-primary-hover: #035a69; }
    the footer and the favicon use the full lockup. */
 .sal-emblem { display: block; flex: none; width: 60px; height: 60px; overflow: hidden; border-radius: 50%; }
 @media (min-width: 1024px) { .sal-emblem { width: 64px; height: 64px; } }
-.sarathi-header-logo-icon.is-brand-logo { width: 88.4px !important; max-width: none !important; height: auto !important; max-height: none !important; margin: -6.6px 0 0 -15.3px; display: block; }
-@media (min-width: 1024px) { .sarathi-header-logo-icon.is-brand-logo { width: 94.3px !important; margin: -7px 0 0 -16.3px; } }
+.sarathi-header-logo-icon.is-brand-logo { width: 103.3px !important; max-width: none !important; height: auto !important; max-height: none !important; margin: -13.3px 0 0 -22.9px; display: block; }
+@media (min-width: 1024px) { .sarathi-header-logo-icon.is-brand-logo { width: 110.2px !important; margin: -14.2px 0 0 -24.4px; } }
 .sarathi-footer-logo-img.is-brand-logo { width: 132px; height: auto; border-radius: 0; }
 .sal-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 
 /* Solution/training hero eyebrow: cyan-700 on the pale hero (brand cyan #07b6d5 is only 2.4:1 there) */
 .sarathi-sol-eyebrow { color: var(--sal-cyan-700) !important; }
+
+
+/* Desktop header: one row at every width from 992px. Nav never wraps; gaps and type scale with the viewport;
+   between 992 and 1199px the wordmark text is visually hidden (emblem only) so all 8 links + CTA fit. */
+@media (min-width: 992px) {
+	body .sarathi-header-inner { flex-wrap: nowrap; gap: clamp(12px, 1.6vw, 28px); }
+	body .sarathi-header-nav-container ul.sarathi-header-nav { flex-wrap: nowrap; column-gap: clamp(.75rem, 1.7vw, 2.5rem); white-space: nowrap; }
+	body .sarathi-header-nav-link, body .sarathi-header-nav li > a { font-size: clamp(13.5px, 1.15vw, 15px); white-space: nowrap; }
+	body .sarathi-header-cta-btn { white-space: nowrap; padding-inline: clamp(14px, 1.4vw, 24px); font-size: clamp(13.5px, 1.1vw, 15px); margin-left: clamp(8px, 1.2vw, 20px); }
+	.sarathi-header-brand { flex: none; }
+}
+@media (min-width: 992px) and (max-width: 1199px) {
+	.sarathi-header-logo-text { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+}
+/* Active-link underline sits on the link, not on its tall hit area */
+.sarathi-header-nav a[aria-current="page"], .sarathi-header-nav li.current_page_item > a, .sarathi-header-nav li.current-menu-item > a { box-shadow: none !important; text-decoration: underline; text-decoration-color: var(--sal-orange); text-decoration-thickness: 3px; text-underline-offset: 8px; }
