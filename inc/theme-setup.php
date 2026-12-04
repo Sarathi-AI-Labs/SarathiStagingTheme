@@ -124,6 +124,16 @@ function custom_theme_enqueue_assets()
 		}
 	}
 
+	// Redesign layer: loads after all section styles so it can refine them.
+	if ( file_exists( $theme_dir . '/assets/css/redesign.css' ) ) {
+		wp_enqueue_style(
+			'custom-theme-redesign',
+			$theme_uri . '/assets/css/redesign.css',
+			array( 'custom-theme-main', 'custom-theme-hero-banner' ),
+			filemtime( $theme_dir . '/assets/css/redesign.css' )
+		);
+	}
+
 	// Always enqueue global section styles/scripts
 	wp_enqueue_style( 'custom-theme-header' );
 	wp_enqueue_style( 'custom-theme-footer' );

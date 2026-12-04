@@ -22,6 +22,7 @@ $header_cta = get_field('header_consultation_cta', 'option');
 
 <body <?php body_class(); ?>>
 	<?php wp_body_open(); ?>
+	<a class="sal-skip-link" href="#primary"><?php esc_html_e( 'Skip to content', 'custom-theme' ); ?></a>
 
 	<header class="sarathi-header">
 		<div class="sarathi-header-inner sarathi-section-container">

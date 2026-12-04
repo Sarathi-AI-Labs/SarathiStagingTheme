@@ -1,0 +1,72 @@
+/*
+ * Sarathi AI Labs — redesign layer (loads after all section CSS).
+ * Additive overrides only: tokens, hero depth, buttons, focus, motion.
+ * Brand colours are the existing theme tokens (teal/cyan + deep navy).
+ */
+:root {
+	--sal-ink: #0b2a35;          /* body-strong text, 14:1 on white */
+	--sal-teal: #004b61;         /* existing --color-secondary */
+	--sal-cyan: #07b6d5;         /* existing --color-primary (decorative only on light bg) */
+	--sal-cyan-text: #0a6f84;    /* AA text colour for cyan on light backgrounds */
+	--sal-surface: #ffffff;
+	--sal-tint: #f0f9fa;
+	--sal-line: #d6e7ea;
+	--sal-radius: 16px;
+	--sal-shadow-1: 0 1px 2px rgb(0 40 52 / .06), 0 8px 24px -12px rgb(0 40 52 / .18);
+	--sal-shadow-2: 0 2px 4px rgb(0 40 52 / .06), 0 24px 48px -20px rgb(0 40 52 / .30);
+	--sal-focus: 0 0 0 3px #fff, 0 0 0 6px #004b61;
+}
+
+/* Skip link */
+.sal-skip-link {
+	position: absolute; left: 12px; top: -80px; z-index: 100000;
+	background: var(--sal-teal); color: #fff; padding: 12px 18px; border-radius: 8px;
+	text-decoration: none; font-weight: 600;
+}
+.sal-skip-link:focus { top: 12px; box-shadow: var(--sal-focus); }
+
+/* Visible keyboard focus everywhere */
+a:focus-visible, button:focus-visible, input:focus-visible,
+select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
+	outline: 3px solid var(--sal-teal); outline-offset: 3px; border-radius: 4px;
+}
+
+/* Hero: the logo watermark no longer competes with the headline */
+.sarathi-hero-floating-logo-wrap {
+	opacity: .05 !important;
+	width: min(60vw, 640px) !important;
+	animation: none !important;
+}
+.sarathi-hero-radial-glow {
+	background: radial-gradient(60% 55% at 50% 40%, rgb(7 182 213 / .14), transparent 70%) !important;
+}
+.sarathi-hero-eyebrow { color: var(--sal-cyan-text) !important; letter-spacing: .14em; font-weight: 600; }
+.sarathi-hero-heading { color: var(--sal-ink); text-wrap: balance; letter-spacing: -.02em; }
+.sarathi-hero-description { color: #35505a; max-width: 62ch; margin-inline: auto; line-height: 1.65; }
+
+/* Buttons: one clear primary, one quiet secondary, 44px touch targets */
+.sarathi-hero-btn-primary, .sarathi-hero-btn-secondary { min-height: 48px; border-radius: 999px; }
+.sarathi-hero-btn-primary { background: var(--sal-teal) !important; color: #fff !important; box-shadow: var(--sal-shadow-1); }
+.sarathi-hero-btn-primary:hover { background: #003647 !important; box-shadow: var(--sal-shadow-2); }
+.sarathi-hero-btn-secondary { color: var(--sal-teal) !important; border: 1.5px solid var(--sal-teal) !important; background: transparent !important; }
+
+/* Subtle depth: layered cards, gentle perspective, CSS only, optional */
+.sal-depth-stack { display: grid; perspective: 1200px; }
+.sal-depth-card {
+	background: var(--sal-surface); border: 1px solid var(--sal-line);
+	border-radius: var(--sal-radius); box-shadow: var(--sal-shadow-2); padding: 20px;
+}
+@media (min-width: 992px) {
+	.sal-depth-stack .sal-depth-card:nth-child(1) { transform: rotateY(-8deg) rotateX(3deg) translateZ(0); }
+	.sal-depth-stack .sal-depth-card:nth-child(2) { transform: rotateY(-8deg) rotateX(3deg) translate(24px, -16px); }
+}
+.sarathi-section-card, .sarathi-card { border-radius: var(--sal-radius); box-shadow: var(--sal-shadow-1); }
+
+/* Respect reduced motion: no animation or smooth effects */
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after {
+		animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+		transition-duration: .001ms !important; scroll-behavior: auto !important;
+	}
+	.sal-depth-stack .sal-depth-card { transform: none !important; }
+}
