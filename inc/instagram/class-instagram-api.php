@@ -155,7 +155,7 @@ class Custom_Theme_Instagram_API {
 		$media_type = isset( $post['media_type'] ) ? sanitize_text_field( $post['media_type'] ) : 'IMAGE';
 		$media_url  = isset( $post['media_url'] ) ? esc_url_raw( $post['media_url'] ) : '';
 		$thumb_url  = isset( $post['thumbnail_url'] ) ? esc_url_raw( $post['thumbnail_url'] ) : '';
-		$permalink  = isset( $post['permalink'] ) ? esc_url_raw( $post['permalink'] ) : 'https://www.instagram.com/';
+		$permalink  = isset( $post['permalink'] ) ? esc_url_raw( $post['permalink'] ) : custom_theme_social_urls()['instagram'];
 		$caption    = isset( $post['caption'] ) ? sanitize_textarea_field( $post['caption'] ) : '';
 		$timestamp  = isset( $post['timestamp'] ) ? sanitize_text_field( $post['timestamp'] ) : '';
 		$username   = isset( $post['username'] ) ? sanitize_text_field( $post['username'] ) : '';

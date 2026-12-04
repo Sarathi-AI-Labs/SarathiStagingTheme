@@ -22,6 +22,7 @@ $header_cta = get_field('header_consultation_cta', 'option');
 
 <body <?php body_class(); ?>>
 	<?php wp_body_open(); ?>
+	<a class="sal-skip-link" href="#primary"><?php esc_html_e( 'Skip to content', 'custom-theme' ); ?></a>
 
 	<header class="sarathi-header">
 		<div class="sarathi-header-inner sarathi-section-container">
@@ -51,8 +52,12 @@ $header_cta = get_field('header_consultation_cta', 'option');
 						$logo_url = wp_get_attachment_image_url($custom_logo_id, 'full');
 					}
 
+					// Brand logo shipped with the theme (already contains the "Sarathi AI Labs" wordmark).
+					$sal_default_logo = false;
 					if (empty($logo_url)) {
-						$logo_url = get_template_directory_uri() . '/assets/images/logo.avif';
+						$sal_default_logo = true;
+						$logo_url = get_template_directory_uri() . '/assets/images/sarathi-logo-256.webp';
+						$logo_srcset = get_template_directory_uri() . '/assets/images/sarathi-logo-256.webp 256w, ' . get_template_directory_uri() . '/assets/images/sarathi-logo-512.webp 512w';
 					}
 					?>
 					<?php
@@ -61,8 +66,10 @@ $header_cta = get_field('header_consultation_cta', 'option');
 						$logo_text_display = 'Sarathi AI Labs';
 					}
 					?>
-					<img src="<?php echo esc_url($logo_url); ?>" alt="<?php echo esc_attr($logo_alt); ?>"
-						class="sarathi-header-logo-icon" />
+					<?php if ($sal_default_logo) : ?><span class="sal-emblem" aria-hidden="true"><?php endif; ?><img src="<?php echo esc_url($logo_url); ?>"
+						<?php if (!empty($logo_srcset)) : ?>srcset="<?php echo esc_attr($logo_srcset); ?>" sizes="90px"<?php endif; ?>
+						alt="<?php echo $sal_default_logo ? '' : esc_attr($logo_alt); ?>"
+						class="sarathi-header-logo-icon<?php echo $sal_default_logo ? ' is-brand-logo' : ''; ?>" width="90" height="85" /><?php if ($sal_default_logo) : ?></span><?php endif; ?>
 					<span class="sarathi-header-logo-text">
 						<?php echo esc_html($logo_text_display); ?>
 					</span>

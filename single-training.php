@@ -190,7 +190,6 @@ while ( have_posts() ) :
 									<?php if ( ! empty( $start_date ) ) : ?>
 										<li><strong><?php esc_html_e( 'Cohort Start:', 'custom-theme' ); ?></strong> <?php echo esc_html( $start_date ); ?></li>
 									<?php endif; ?>
-									<li><strong><?php esc_html_e( 'Certification:', 'custom-theme' ); ?></strong> <?php esc_html_e( 'Included upon completion', 'custom-theme' ); ?></li>
 								</ul>
 
 								<a href="<?php echo esc_url( $cta_url ); ?>" class="btn sarathi-btn btn-primary sarathi-tr-enroll-main-btn">

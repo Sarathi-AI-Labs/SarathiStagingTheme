@@ -16,7 +16,7 @@ $section_class    = ! empty( $section_settings['class'] ) ? ' ' . $section_setti
 $section_style = !empty($section_settings['style']) ? ' style="' . esc_attr($section_settings['style']) . '"' : '';
 
 $description    = get_sub_field( 'description' );
-$cta_button     = get_sub_field( 'cta_button' );
+$cta_button     = custom_theme_instagram_cta( get_sub_field( 'cta_button' ) );
 $features       = get_sub_field( 'features_list' );
 $signature_text = get_sub_field( 'signature_text' );
 
@@ -92,9 +92,26 @@ $signature_text = get_sub_field( 'signature_text' );
 		</div>
 		
 		<div class="sarathi-instagram-right">
+			<?php
+			// Real posts come from a feed plugin. Prefer "Demo Instagram Feed" ([ust_instagram_feed], Graph API),
+			// else Smash Balloon "Instagram Feed" ([instagram-feed]); print nothing if neither is active.
+			$sal_feed_shortcode = '';
+			if ( shortcode_exists( 'ust_instagram_feed' ) ) {
+				$sal_feed_shortcode = '[ust_instagram_feed mode="latest" count="8" carousel="yes" autoplay="no" show_caption="no"]';
+			} elseif ( shortcode_exists( 'instagram-feed' ) ) {
+				// Use the first feed that actually exists instead of a hard-coded ID (a missing ID prints "No feed with the ID 1 found").
+				global $wpdb;
+				$sal_prev_suppress = $wpdb->suppress_errors( true ); // the table may not exist on every site
+				$sal_sbi_feed_id   = (int) $wpdb->get_var( "SELECT id FROM {$wpdb->prefix}sbi_feeds ORDER BY id ASC LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$wpdb->suppress_errors( $sal_prev_suppress );
+				$sal_feed_shortcode = $sal_sbi_feed_id ? '[instagram-feed feed=' . $sal_sbi_feed_id . ']' : '[instagram-feed]';
+			}
+			if ( '' !== $sal_feed_shortcode ) :
+				?>
 			<div class="sarathi-instagram-feed-wrapper">
-				<?php echo do_shortcode( '[instagram-feed feed=1 num=6 cols=3]' ); ?>
+				<?php echo do_shortcode( $sal_feed_shortcode ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 			</div>
+			<?php endif; ?>
 		</div>
 
 	</div>
