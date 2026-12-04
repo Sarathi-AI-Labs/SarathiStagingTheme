@@ -327,3 +327,9 @@ body .wpcf7 input[type="submit"]:disabled, body .wpcf7-submit:disabled { opacity
 .sarathi-instagram-signature { color: var(--sal-cyan-700) !important; opacity: 1 !important; }
 body .sarathi-instagram-cta .sarathi-btn-gradient { background: var(--sal-orange) !important; color: var(--sal-on-orange) !important; font-weight: 700; border-radius: 999px; }
 body .sarathi-instagram-cta .sarathi-btn-gradient:hover { background: var(--sal-orange-400) !important; }
+
+/* Instagram feed section: brand button and readable signature (stock gradient was orange-to-purple) */
+body .sarathi-btn-instagram { background: var(--sal-orange) !important; color: var(--sal-on-orange) !important; font-weight: 700; border-radius: 999px; }
+body .sarathi-btn-instagram:hover { background: var(--sal-orange-400) !important; }
+.sarathi-insta-feed-signature { color: var(--sal-cyan-700) !important; }
+.sarathi-insta-feed-description { color: #3f5a64; }
