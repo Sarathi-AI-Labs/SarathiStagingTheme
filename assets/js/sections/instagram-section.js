@@ -29,8 +29,8 @@
 		}
 		function update() {
 			nav.hidden = track.scrollWidth <= track.clientWidth + 2;
-			prev.disabled = track.scrollLeft <= 1;
-			next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+			prev.disabled = track.scrollLeft <= 6; // the strip has a 2px inner padding
+			next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 6;
 		}
 		prev.addEventListener( 'click', function () { track.scrollBy( { left: -step() * 2, behavior: reduce ? 'auto' : 'smooth' } ); } );
 		next.addEventListener( 'click', function () { track.scrollBy( { left: step() * 2, behavior: reduce ? 'auto' : 'smooth' } ); } );
