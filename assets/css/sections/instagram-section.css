@@ -225,137 +225,46 @@
 	display: none !important;
 }
 
-/* The Grid Container */
-.sarathi-instagram-feed-wrapper #sbi_images {
-	display: grid !important;
-	grid-template-columns: repeat(3, 1fr) !important;
-	gap: 20px !important;
-	/* Larger gap */
-	padding: 0 !important;
-}
-
-/* Instagram Square Item */
-.sarathi-instagram-feed-wrapper .sbi_item {
-	padding: 0 !important;
-	background: #ffffff !important;
-	/* Solid background behind image */
-	border-radius: 12px !important;
-	border: 1px solid rgba(0, 0, 0, 0.06) !important;
-	/* Subtle premium border */
-	box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.07), 0 5px 15px -3px rgba(0, 0, 0, 0.04) !important;
-	/* Soft, rich shadow */
-	overflow: hidden !important;
-	display: block !important;
-	aspect-ratio: 1 / 1 !important;
-	position: relative !important;
-	cursor: pointer;
-	transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1) !important;
-}
-
-.sarathi-instagram-feed-wrapper .sbi_item:hover {
-	transform: translateY(-5px) !important;
-	box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15), 0 10px 20px -5px rgba(0, 0, 0, 0.08) !important;
-}
-
-/* Un-span the first item */
-.sarathi-instagram-feed-wrapper .sbi_item:nth-child(1) {
-	grid-column: auto !important;
-	grid-row: auto !important;
-}
-
-/* Image Wrapper */
-.sarathi-instagram-feed-wrapper .sbi_photo_wrap,
-.sarathi-instagram-feed-wrapper .sbi_photo {
-	width: 100% !important;
-	height: 100% !important;
-	padding-bottom: 0 !important;
-	display: block !important;
-	position: relative;
-}
-
-.sarathi-instagram-feed-wrapper .sbi_photo img {
-	object-fit: cover !important;
-	width: 100% !important;
-	height: 100% !important;
-	transition: transform 0.3s ease;
-}
-
-/* Hide native plugin meta entirely to favor our hover overlay */
-.sarathi-instagram-feed-wrapper .sbi_info_wrapper {
-	display: none !important;
-}
-
 /* -------------------------------------------------------------
-	HOVER OVERLAY (Injected via JS)
+	HORIZONTAL STRIP (like a story row): rounded portrait tiles, the next tile peeks in,
+	native swipe / scroll with snapping, plus previous / next buttons added by instagram-section.js.
+	Works on the Smash Balloon markup (#sb_instagram #sbi_images .sbi_item).
 ------------------------------------------------------------- */
-.sarathi-insta-hover-overlay {
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	background-color: rgba(0, 0, 0, 0.4);
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	opacity: 0;
-	transition: opacity 0.2s ease;
-	z-index: 10;
+.sarathi-instagram-feed-wrapper { position: relative; }
+.sarathi-instagram-feed-wrapper #sb_instagram { padding: 0 !important; margin: 0 !important; width: 100% !important; max-width: none !important; }
+.sarathi-instagram-feed-wrapper #sb_instagram #sbi_images {
+	display: flex !important; flex-wrap: nowrap !important; gap: 20px !important; width: 100% !important; margin: 0 !important;
+	padding: 6px 2px 18px !important; overflow-x: auto !important; overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
+.sarathi-instagram-feed-wrapper #sb_instagram #sbi_images::-webkit-scrollbar { display: none; }
 
-.sarathi-instagram-feed-wrapper .sbi_item:hover .sarathi-insta-hover-overlay {
-	opacity: 1;
+.sarathi-instagram-feed-wrapper #sb_instagram .sbi_item {
+	flex: 0 0 calc((100% - 60px) / 3.5) !important; width: auto !important; max-width: none !important; float: none !important;
+	margin: 0 !important; padding: 0 !important; aspect-ratio: 3 / 4 !important; position: relative !important; overflow: hidden !important;
+	border-radius: 14px !important; border: 0 !important; background: #e6f4f8 !important; scroll-snap-align: start; cursor: pointer;
+	box-shadow: 0 12px 26px -16px rgba(2, 64, 75, 0.55) !important; transition: box-shadow .3s ease !important;
 }
+.sarathi-instagram-feed-wrapper #sb_instagram .sbi_item:hover { transform: none !important; box-shadow: 0 18px 34px -16px rgba(2, 64, 75, 0.7) !important; }
+.sarathi-instagram-feed-wrapper .sbi_photo_wrap,
+.sarathi-instagram-feed-wrapper .sbi_photo { width: 100% !important; height: 100% !important; padding-bottom: 0 !important; display: block !important; position: relative; }
+.sarathi-instagram-feed-wrapper .sbi_photo img { object-fit: cover !important; width: 100% !important; height: 100% !important; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.sarathi-instagram-feed-wrapper .sbi_item:hover .sbi_photo img { transform: scale(1.05); }
+/* Native plugin captions/meta are not shown: the pictures speak for themselves */
+.sarathi-instagram-feed-wrapper .sbi_info_wrapper { display: none !important; }
 
-.sarathi-insta-hover-content {
-	display: flex;
-	gap: 20px;
-	color: #fff;
+/* Previous / next buttons (injected by JS only when the strip overflows) */
+.sarathi-insta-strip-nav { display: flex; justify-content: flex-end; gap: 12px; margin-top: 6px; }
+.sarathi-insta-strip-nav[hidden] { display: none; }
+.sarathi-insta-strip-nav button {
+	width: 48px; height: 48px; border-radius: 50%; border: 2px solid #035a69; background: #fff; color: #035a69; font-size: 20px; line-height: 1;
+	cursor: pointer; transition: background-color .2s ease, color .2s ease, border-color .2s ease, opacity .2s ease;
 }
-
-.sarathi-insta-stat {
-	display: flex;
-	align-items: center;
-	gap: 6px;
-	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-	font-size: 16px;
-}
-
-.sarathi-insta-stat strong {
-	font-weight: 600;
-}
-
-/* Static Instagram Badge */
-.sarathi-insta-badge {
-	position: absolute;
-	top: 15px;
-	right: 15px;
-	width: 32px;
-	height: 32px;
-	background: rgba(255, 255, 255, 0.85);
-	backdrop-filter: blur(4px);
-	border-radius: 50%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	color: #ff7a45;
-	/* Soft, warm orange-red to match theme eyebrow */
-	z-index: 5;
-	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-	pointer-events: none;
-	opacity: 1;
-	transition: opacity 0.3s ease;
-}
-
-.sarathi-instagram-feed-wrapper .sbi_item:hover .sarathi-insta-badge {
-	opacity: 0;
-	/* Fade out gracefully when the main hover overlay appears */
-}
-
-.sarathi-insta-badge svg {
-	width: 15px;
-	height: 15px;
-}
+.sarathi-insta-strip-nav button:hover:not(:disabled) { background: #f87103; border-color: #f87103; color: #1f1300; }
+.sarathi-insta-strip-nav button:disabled { opacity: .35; cursor: default; }
+@media (max-width: 1024px) { .sarathi-instagram-feed-wrapper #sb_instagram .sbi_item { flex-basis: calc((100% - 20px) / 2.5) !important; } }
+@media (max-width: 640px)  { .sarathi-instagram-feed-wrapper #sb_instagram #sbi_images { gap: 14px !important; } .sarathi-instagram-feed-wrapper #sb_instagram .sbi_item { flex-basis: 42% !important; } }
+@media (prefers-reduced-motion: reduce) { .sarathi-instagram-feed-wrapper #sb_instagram #sbi_images { scroll-behavior: auto; } }
 
 /* -------------------------------------------------------------
 	RESPONSIVE
@@ -380,3 +289,15 @@
 		gap: 2px !important;
 	}
 }
+/* Layout: heading row on top, full-width strip underneath */
+.sarathi-instagram-section-container { flex-direction: column !important; align-items: stretch !important; gap: 1.75rem !important; }
+.sarathi-instagram-left { flex: none !important; width: 100% !important; position: static !important; padding: 0 !important; }
+.sarathi-instagram-right { flex: none !important; width: 100% !important; min-width: 0; }
+.sarathi-instagram-content { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; align-items: end; }
+.sarathi-instagram-content > * { grid-column: 1; }
+.sarathi-instagram-content .sarathi-instagram-cta { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.sarathi-instagram-signature { transform: none !important; max-width: none !important; }
+@media (max-width: 768px) { .sarathi-instagram-content { grid-template-columns: 1fr; } .sarathi-instagram-content .sarathi-instagram-cta { grid-column: 1; grid-row: auto; } }
+
+/* Plugin screen-reader text must never show visually (it does in the strip if the plugin stylesheet is delayed) */
+.sarathi-instagram-feed-wrapper .sbi-screenreader { position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0 !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }

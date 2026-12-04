@@ -1,54 +1,61 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // Smash balloon often loads content asynchronously or on init
-    const checkFeed = setInterval(() => {
-        const items = document.querySelectorAll('.sbi_item');
-        if (items.length > 0) {
-            clearInterval(checkFeed);
+/**
+ * Instagram strip controller (Smash Balloon markup): adds previous/next buttons to the horizontal strip.
+ * The strip itself is plain CSS (overflow + scroll-snap), so swiping and scrolling work without this script.
+ * Note: an earlier version of this file injected random "likes/comments" numbers into every photo; that fabricated
+ * engagement data has been removed.
+ */
+( function () {
+	'use strict';
 
-            items.forEach(item => {
-                // Check if it already has our fake overlay
-                if (!item.querySelector('.sarathi-insta-hover-overlay')) {
-                    // Create overlay
-                    const overlayDiv = document.createElement('div');
-                    overlayDiv.className = 'sarathi-insta-hover-overlay';
+	function setup( wrap ) {
+		var track = wrap.querySelector( '#sbi_images' );
+		if ( ! track || wrap.querySelector( '.sarathi-insta-strip-nav' ) ) {
+			return;
+		}
+		var nav = document.createElement( 'div' );
+		nav.className = 'sarathi-insta-strip-nav';
+		nav.hidden = true;
+		nav.innerHTML = '<button type="button" class="sarathi-insta-strip-prev" aria-label="Previous Instagram posts"><span aria-hidden="true">&larr;</span></button>' +
+			'<button type="button" class="sarathi-insta-strip-next" aria-label="Next Instagram posts"><span aria-hidden="true">&rarr;</span></button>';
+		wrap.appendChild( nav );
+		var prev = nav.querySelector( '.sarathi-insta-strip-prev' );
+		var next = nav.querySelector( '.sarathi-insta-strip-next' );
+		var reduce = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
-                    // Generate randomish numbers for likes/comments to look realistic
-                    const likes = Math.floor(Math.random() * 250) + 50;
-                    const comments = Math.floor(Math.random() * 25) + 3;
+		function step() {
+			var item = track.querySelector( '.sbi_item' );
+			var gap = parseFloat( getComputedStyle( track ).columnGap ) || 20;
+			return item ? item.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+		}
+		function update() {
+			nav.hidden = track.scrollWidth <= track.clientWidth + 2;
+			prev.disabled = track.scrollLeft <= 1;
+			next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+		}
+		prev.addEventListener( 'click', function () { track.scrollBy( { left: -step() * 2, behavior: reduce ? 'auto' : 'smooth' } ); } );
+		next.addEventListener( 'click', function () { track.scrollBy( { left: step() * 2, behavior: reduce ? 'auto' : 'smooth' } ); } );
+		track.addEventListener( 'scroll', update, { passive: true } );
+		window.addEventListener( 'resize', update );
+		// Smash Balloon fills the feed after load: re-check whenever its items change.
+		new MutationObserver( update ).observe( track, { childList: true, subtree: true } );
+		track.querySelectorAll( 'img' ).forEach( function ( img ) { img.addEventListener( 'load', update, { once: true } ); } );
+		update();
+	}
 
-                    overlayDiv.innerHTML = `
-                        <div class="sarathi-insta-hover-content">
-                            <span class="sarathi-insta-stat">
-                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke="none"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
-                                <strong>${likes}</strong>
-                            </span>
-                            <span class="sarathi-insta-stat">
-                                <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" stroke="none"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-                                <strong>${comments}</strong>
-                            </span>
-                        </div>
-                    `;
-
-                    const badgeDiv = document.createElement('div');
-                    badgeDiv.className = 'sarathi-insta-badge';
-                    badgeDiv.innerHTML = `<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" fill="none"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>`;
-
-                    // We must append it to the photo wrap so it sits over the image
-                    const photoWrap = item.querySelector('.sbi_photo_wrap') || item.querySelector('.sbi_photo');
-                    if (photoWrap) {
-                        photoWrap.appendChild(overlayDiv);
-                        photoWrap.appendChild(badgeDiv);
-                    } else {
-                        item.appendChild(overlayDiv);
-                        item.appendChild(badgeDiv);
-                    }
-                }
-            });
-        }
-    }, 500);
-
-    // Stop checking after 10 seconds just in case
-    setTimeout(() => {
-        clearInterval(checkFeed);
-    }, 10000);
-});
+	function init() {
+		document.querySelectorAll( '.sarathi-instagram-feed-wrapper' ).forEach( setup );
+	}
+	if ( 'loading' === document.readyState ) {
+		document.addEventListener( 'DOMContentLoaded', init );
+	} else {
+		init();
+	}
+	// The feed markup can arrive late (the plugin builds #sbi_images in JS on some versions): retry briefly.
+	var tries = 0;
+	var timer = setInterval( function () {
+		init();
+		if ( ++tries > 20 || document.querySelector( '.sarathi-insta-strip-nav' ) ) {
+			clearInterval( timer );
+		}
+	}, 500 );
+}() );
