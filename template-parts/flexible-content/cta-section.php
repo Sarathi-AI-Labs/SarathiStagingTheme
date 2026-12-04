@@ -26,21 +26,10 @@ if ( empty( $cta_layout ) ) {
 }
 $section_class .= ' layout-' . esc_attr( $cta_layout );
 
-// TEMPORARY DEBUG — remove after testing
-$debug_bg_type      = get_sub_field( 'background_type' );
-$debug_custom_bg    = get_sub_field( 'custom_bg_color' );
-$debug_bg_image     = get_sub_field( 'background_image' );
-$debug_sec_settings = get_sub_field( 'section_settings' ); // test if it's grouped
-$debug_all_row      = get_row( true ); // all raw row data
+
 ?>
 
-<!-- DEBUG START
-  bg_type via name:     <?php var_export( $debug_bg_type ); ?>
-  custom_bg_color:      <?php var_export( $debug_custom_bg ); ?>
-  background_image:     <?php var_export( $debug_bg_image ); ?>
-  section_settings grp: <?php var_export( $debug_sec_settings ); ?>
-  full row keys:        <?php echo esc_html( implode( ', ', array_keys( (array) $debug_all_row ) ) ); ?>
-DEBUG END -->
+
 
 <section class="sarathi-cta-section<?php echo esc_attr( $section_class ); ?>" id="<?php echo esc_attr( $section_id ); ?>">
 	<div class="container sarathi-section-container">

@@ -173,8 +173,8 @@ $has_header = ( ! empty( $eyebrow ) || ! empty( $heading ) || ! empty( $descript
 							}
 							?>
 							<article class="cards-grid__item sarathi-solution-card">
-								<a href="<?php echo esc_url( $s_link ); ?>" class="sarathi-solution-card__media-wrap">
-									<img src="<?php echo esc_url( $thumb ); ?>" alt="<?php echo esc_attr( $s_title ); ?>" class="sarathi-solution-card__thumb" loading="lazy">
+								<a href="<?php echo esc_url( $s_link ); ?>" class="sarathi-solution-card__media-wrap" aria-hidden="true" tabindex="-1">
+									<img src="<?php echo esc_url( $thumb ); ?>" alt="" class="sarathi-solution-card__thumb" loading="lazy">
 									<div class="sarathi-solution-card__badge-icon">
 										<?php echo sarathi_get_solution_icon( $s_title, $card_icon, $s_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 									</div>
@@ -203,8 +203,8 @@ $has_header = ( ! empty( $eyebrow ) || ! empty( $heading ) || ! empty( $descript
 						<!-- Fallback Mockup Solutions -->
 						<?php foreach ( $mock_solutions as $m_sol ) : ?>
 							<article class="cards-grid__item sarathi-solution-card">
-								<a href="<?php echo esc_url( $m_sol['link'] ); ?>" class="sarathi-solution-card__media-wrap">
-									<img src="<?php echo esc_url( $m_sol['thumb'] ); ?>" alt="<?php echo esc_attr( $m_sol['title'] ); ?>" class="sarathi-solution-card__thumb" loading="lazy">
+								<a href="<?php echo esc_url( $m_sol['link'] ); ?>" class="sarathi-solution-card__media-wrap" aria-hidden="true" tabindex="-1">
+									<img src="<?php echo esc_url( $m_sol['thumb'] ); ?>" alt="" class="sarathi-solution-card__thumb" loading="lazy">
 									<div class="sarathi-solution-card__badge-icon">
 										<?php echo sarathi_get_solution_icon( $m_sol['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 									</div>
@@ -280,8 +280,8 @@ $has_header = ( ! empty( $eyebrow ) || ! empty( $heading ) || ! empty( $descript
 						}
 						?>
 						<article class="cards-grid__item sarathi-solution-card">
-							<a href="<?php echo esc_url( $s_link ); ?>" class="sarathi-solution-card__media-wrap">
-								<img src="<?php echo esc_url( $thumb ); ?>" alt="<?php echo esc_attr( $s_title ); ?>" class="sarathi-solution-card__thumb" loading="lazy">
+							<a href="<?php echo esc_url( $s_link ); ?>" class="sarathi-solution-card__media-wrap" aria-hidden="true" tabindex="-1">
+								<img src="<?php echo esc_url( $thumb ); ?>" alt="" class="sarathi-solution-card__thumb" loading="lazy">
 								<div class="sarathi-solution-card__badge-icon">
 									<?php echo sarathi_get_solution_icon( $s_title, $card_icon, $s_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								</div>
@@ -310,8 +310,8 @@ $has_header = ( ! empty( $eyebrow ) || ! empty( $heading ) || ! empty( $descript
 					<!-- Fallback Mockup Solutions -->
 					<?php foreach ( $mock_solutions as $m_sol ) : ?>
 						<article class="cards-grid__item sarathi-solution-card">
-							<a href="<?php echo esc_url( $m_sol['link'] ); ?>" class="sarathi-solution-card__media-wrap">
-								<img src="<?php echo esc_url( $m_sol['thumb'] ); ?>" alt="<?php echo esc_attr( $m_sol['title'] ); ?>" class="sarathi-solution-card__thumb" loading="lazy">
+							<a href="<?php echo esc_url( $m_sol['link'] ); ?>" class="sarathi-solution-card__media-wrap" aria-hidden="true" tabindex="-1">
+								<img src="<?php echo esc_url( $m_sol['thumb'] ); ?>" alt="" class="sarathi-solution-card__thumb" loading="lazy">
 								<div class="sarathi-solution-card__badge-icon">
 									<?php echo sarathi_get_solution_icon( $m_sol['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 								</div>

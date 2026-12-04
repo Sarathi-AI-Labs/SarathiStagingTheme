@@ -7,7 +7,7 @@
 
 get_header();
 ?>
-<main id="primary" class="site-main">
+<div class="site-main">
 
 	<?php if ( have_rows( 'page_sections' ) ) : ?>
 
@@ -52,7 +52,7 @@ get_header();
 
 	<?php endif; ?>
 
-</main>
+</div>
 
 
 <?php get_footer(); ?>

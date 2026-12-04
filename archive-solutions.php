@@ -24,7 +24,7 @@ $rendered_cards_grid = in_array( 'cards_grid', $archive_render['rendered_layouts
 
 	<?php if ( ! $rendered_cards_grid ) : ?>
 		<!-- Dynamic Solutions Grid (CPT Query) -->
-		<main class="sarathi-sol-archive-body" style="padding-bottom: 5rem; padding-top: 3.5rem;">
+		<div class="sarathi-sol-archive-body" style="padding-bottom: 5rem; padding-top: 3.5rem;">
 			<div class="container sarathi-section-container">
 				
 				<?php if ( have_posts() ) : ?>
@@ -57,8 +57,8 @@ $rendered_cards_grid = in_array( 'cards_grid', $archive_render['rendered_layouts
 								}
 								?>
 								<article class="cards-grid__item sarathi-solution-card">
-									<a href="<?php echo esc_url( $sol_link ); ?>" class="sarathi-solution-card__media-wrap">
-										<img src="<?php echo esc_url( $thumb ); ?>" alt="<?php echo esc_attr( $sol_title ); ?>" class="sarathi-solution-card__thumb" loading="lazy">
+									<a href="<?php echo esc_url( $sol_link ); ?>" class="sarathi-solution-card__media-wrap" aria-hidden="true" tabindex="-1">
+										<img src="<?php echo esc_url( $thumb ); ?>" alt="" class="sarathi-solution-card__thumb" loading="lazy">
 										<div class="sarathi-solution-card__badge-icon">
 											<?php echo sarathi_get_solution_icon( $sol_title, $card_icon, $sol_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 										</div>
@@ -104,7 +104,7 @@ $rendered_cards_grid = in_array( 'cards_grid', $archive_render['rendered_layouts
 				<?php endif; ?>
 
 			</div>
-		</main>
+		</div>
 	<?php endif; ?>
 
 </div>

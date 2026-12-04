@@ -74,9 +74,9 @@ $archive_render = custom_theme_render_archive_flexible_content( 'training' );
 							</div>
 
 							<div class="sarathi-training-card__body">
-								<h3 class="sarathi-training-card__title">
+								<h2 class="sarathi-training-card__title">
 									<a href="<?php echo esc_url( $p_link ); ?>"><?php echo esc_html( $p_title ); ?></a>
-								</h3>
+								</h2>
 
 								<?php if ( ! empty( $summary ) ) : ?>
 									<p class="sarathi-training-card__desc"><?php echo esc_html( $summary ); ?></p>

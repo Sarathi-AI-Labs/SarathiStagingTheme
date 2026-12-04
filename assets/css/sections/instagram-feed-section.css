@@ -399,3 +399,34 @@
 		margin: 0 auto;
 	}
 }
+
+/* -------------------------------------------------------------
+   CAROUSEL (scroll-snap track + prev/next buttons)
+------------------------------------------------------------- */
+.sarathi-insta-carousel { position: relative; }
+.sarathi-insta-grid.is-carousel {
+	display: flex;
+	gap: 1.5rem;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-padding-inline: 4px;
+	padding: 6px 4px 20px;
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+}
+.sarathi-insta-grid.is-carousel::-webkit-scrollbar { display: none; }
+.sarathi-insta-grid.is-carousel .sarathi-insta-card { flex: 0 0 calc((100% - 3rem) / 3); scroll-snap-align: start; }
+.sarathi-insta-grid.is-carousel.cols-4 .sarathi-insta-card { flex-basis: calc((100% - 4.5rem) / 4); }
+@media (max-width: 1024px) { .sarathi-insta-grid.is-carousel .sarathi-insta-card { flex-basis: calc((100% - 1.5rem) / 2); } }
+@media (max-width: 640px)  { .sarathi-insta-grid.is-carousel .sarathi-insta-card { flex-basis: 82%; } }
+.sarathi-insta-carousel-nav { display: flex; justify-content: flex-end; gap: 12px; margin-top: 8px; }
+.sarathi-insta-carousel-nav[hidden] { display: none; }
+.sarathi-insta-carousel-nav button {
+	width: 48px; height: 48px; border-radius: 50%; border: 2px solid #035a69; background: #fff; color: #035a69;
+	font-size: 20px; line-height: 1; cursor: pointer; transition: background .2s, color .2s;
+}
+.sarathi-insta-carousel-nav button:hover:not(:disabled) { background: #f87103; border-color: #f87103; color: #1f1300; }
+.sarathi-insta-carousel-nav button:disabled { opacity: .35; cursor: default; }
+.sarathi-insta-public-empty { text-align: center; color: #3f5a64; margin: 0; }
+.sarathi-insta-public-empty a { color: #035a69; font-weight: 600; margin-left: .35rem; }
+@media (prefers-reduced-motion: reduce) { .sarathi-insta-grid.is-carousel { scroll-behavior: auto; } }

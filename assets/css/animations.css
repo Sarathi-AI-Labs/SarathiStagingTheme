@@ -1,0 +1,105 @@
+/*
+ * Sarathi AI Labs — motion layer.
+ * Rules: subtle (<= 0.8 s), transform/opacity only (no layout shift), nothing blocks content, never hijacks scroll,
+ * fully off for prefers-reduced-motion, and everything is visible if JavaScript does not run
+ * (the .sal-js class is only added by a tiny inline script, and removed again if animations.js fails to load).
+ * Uses the individual `translate` / `scale` properties so reveals never fight the existing hover `transform`s.
+ */
+:root { --sal-ease: cubic-bezier(.2, .7, .2, 1); --sal-dur: .7s; }
+
+/* ---------- 1. Scroll reveals (JS tags elements with data-sal, then adds .is-in when they enter the viewport) ---------- */
+.sal-js [data-sal] {
+	opacity: 0; translate: 0 26px;
+	transition: opacity var(--sal-dur) var(--sal-ease) var(--sal-delay, 0ms), translate var(--sal-dur) var(--sal-ease) var(--sal-delay, 0ms), scale var(--sal-dur) var(--sal-ease) var(--sal-delay, 0ms);
+}
+.sal-js [data-sal="fade"]  { translate: 0 0; }
+.sal-js [data-sal="scale"] { translate: 0 12px; scale: .97; }
+.sal-js [data-sal="left"]  { translate: -28px 0; }
+.sal-js [data-sal="right"] { translate: 28px 0; }
+.sal-js [data-sal].is-in   { opacity: 1; translate: 0 0; scale: 1; }
+
+/* ---------- 2. Hero entrance on page load (CSS only; the headline keeps full opacity so LCP is not delayed) ---------- */
+@keyframes sal-rise      { from { opacity: 0; translate: 0 18px; } to { opacity: 1; translate: 0 0; } }
+@keyframes sal-rise-soft { from { translate: 0 16px; }             to { translate: 0 0; } }
+@keyframes sal-pop       { from { opacity: 0; scale: .96; }        to { opacity: 1; scale: 1; } }
+@keyframes sal-fade      { from { opacity: 0; }                    to { opacity: 1; } }
+
+.sal-js .sarathi-hero-banner .sarathi-hero-eyebrow { animation: sal-rise .7s var(--sal-ease) .05s both; }
+.sal-js .sarathi-hero-banner .sarathi-hero-line { animation: sal-rise-soft .8s var(--sal-ease) both; display: block; }
+.sal-js .sarathi-hero-banner .sarathi-hero-line:nth-child(1) { animation-delay: .10s; }
+.sal-js .sarathi-hero-banner .sarathi-hero-line:nth-child(2) { animation-delay: .20s; }
+.sal-js .sarathi-hero-banner .sarathi-hero-line:nth-child(3) { animation-delay: .30s; }
+.sal-js .sarathi-hero-banner .sarathi-hero-line:nth-child(4) { animation-delay: .40s; }
+.sal-js .sarathi-hero-banner .sarathi-hero-description { animation: sal-rise .7s var(--sal-ease) .45s both; }
+.sal-js .sarathi-hero-banner .sarathi-hero-actions { animation: sal-rise .7s var(--sal-ease) .6s both; }
+.sal-js .sarathi-hero-banner .sarathi-hero-radial-glow { animation: sal-fade 1.4s ease .1s both; }
+.sal-js .sarathi-hero-banner .sarathi-hero-wave-decoration { animation: sal-fade 1.6s ease .5s both; }
+/* inner-page banners */
+.sal-js .sarathi-inner-banner-text-content > * { animation: sal-rise .7s var(--sal-ease) both; }
+.sal-js .sarathi-inner-banner-text-content > *:nth-child(1) { animation-delay: .05s; }
+.sal-js .sarathi-inner-banner-text-content > *:nth-child(2) { animation-delay: .15s; }
+.sal-js .sarathi-inner-banner-text-content > *:nth-child(3) { animation-delay: .27s; }
+.sal-js .sarathi-inner-banner-side-content { animation: sal-pop .9s var(--sal-ease) .2s both; }
+/* solution / training detail heroes */
+.sal-js .sarathi-sol-hero__text > *, .sal-js .sarathi-tr-single-hero .container > * { animation: sal-rise .7s var(--sal-ease) both; }
+.sal-js .sarathi-sol-hero__text > *:nth-child(2), .sal-js .sarathi-tr-single-hero .container > *:nth-child(2) { animation-delay: .1s; }
+.sal-js .sarathi-sol-hero__text > *:nth-child(3), .sal-js .sarathi-tr-single-hero .container > *:nth-child(3) { animation-delay: .2s; }
+.sal-js .sarathi-sol-hero__text > *:nth-child(4), .sal-js .sarathi-tr-single-hero .container > *:nth-child(4) { animation-delay: .3s; }
+.sal-js .sarathi-sol-hero__media { animation: sal-pop .9s var(--sal-ease) .2s both; }
+
+/* Page titles (<h1>, usually the LCP element) only slide; they never start transparent, so the largest paint is not delayed */
+.sal-js h1.sarathi-hero-heading, .sal-js .sarathi-sol-hero__text h1, .sal-js .sarathi-tr-single-hero h1 { animation-name: sal-rise-soft; }
+
+/* ---------- 3. Header: shadow once the page scrolls; orange underline slides in on nav hover ---------- */
+.sarathi-header { transition: box-shadow .3s ease, background-color .3s ease; }
+.sarathi-header.is-scrolled { box-shadow: 0 10px 30px -18px rgb(2 64 75 / .45); }
+@media (min-width: 992px) {
+	.sarathi-header-nav a { background: linear-gradient(var(--sal-orange), var(--sal-orange)) 0 72% / 0 3px no-repeat; transition: background-size .3s var(--sal-ease), color .2s ease; }
+	.sarathi-header-nav a:hover, .sarathi-header-nav a:focus-visible { background-size: 100% 3px; }
+	.sarathi-header-nav a[aria-current="page"] { background-size: 0 3px; } /* the active page already has its own underline */
+}
+
+/* ---------- 4. Buttons and links: micro-interactions ---------- */
+.sarathi-btn, .sarathi-header-cta-btn, .sarathi-cta-btn, .sarathi-hero-btn-primary, .sarathi-hero-btn-secondary, .wpcf7-submit, .sarathi-btn-outline-solutions {
+	transition: background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .25s ease, translate .2s var(--sal-ease), scale .15s ease;
+}
+.sarathi-btn:hover, .sarathi-header-cta-btn:hover, .sarathi-cta-btn:hover, .wpcf7-submit:hover { translate: 0 -2px; }
+.sarathi-btn:active, .sarathi-header-cta-btn:active, .sarathi-cta-btn:active, .wpcf7-submit:active { translate: 0 0; scale: .98; }
+.btn-arrow, .sarathi-btn-arrow, .sarathi-training-btn-arrow, .sarathi-solution-card__link svg { transition: translate .25s var(--sal-ease); }
+a:hover > .btn-arrow, a:hover > .sarathi-btn-arrow, a:hover .sarathi-training-btn-arrow, .sarathi-solution-card__link:hover svg, .sarathi-training-explore-link:hover { translate: 4px 0; }
+.sarathi-footer-nav-list a, .sarathi-footer-cta-link {
+	background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .25s var(--sal-ease), color .2s ease;
+}
+.sarathi-footer-nav-list a:hover, .sarathi-footer-cta-link:hover { background-size: 100% 1px; }
+.sarathi-footer-social-btn, .sarathi-social-links a { transition: translate .2s var(--sal-ease), background-color .2s ease, color .2s ease; }
+.sarathi-footer-social-btn:hover, .sarathi-social-links a:hover { translate: 0 -3px; }
+
+/* ---------- 5. Cards and media: gentle depth on hover ---------- */
+.sarathi-solution-card__media-wrap { overflow: hidden; }
+.sarathi-solution-card__thumb { transition: transform .6s var(--sal-ease); }
+.sarathi-solution-card:hover .sarathi-solution-card__thumb { transform: scale(1.05); }
+.cards-grid__icon-wrapper img, .sarathi-training-card__icon { transition: transform .35s var(--sal-ease); }
+.cards-grid__item:hover .cards-grid__icon-wrapper img, .sarathi-training-card:hover .sarathi-training-card__icon { transform: scale(1.1) rotate(-3deg); }
+.sarathi-sol-action-card, .sarathi-sol-process-card, .sarathi-tr-highlight-card, .sarathi-tr-module-item, .sarathi-contact-card-item { transition: transform .3s var(--sal-ease), box-shadow .3s ease, border-color .3s ease; }
+.sarathi-sol-action-card:hover, .sarathi-sol-process-card:hover, .sarathi-tr-highlight-card:hover { transform: translateY(-4px); box-shadow: var(--sal-shadow-2); }
+.ust-ig-image img, .sarathi-insta-img { transition: transform .5s var(--sal-ease); }
+
+/* ---------- 6. Forms ---------- */
+.wpcf7 input[type="text"], .wpcf7 input[type="email"], .wpcf7 input[type="tel"], .wpcf7 textarea, .wpcf7 select { transition: border-color .2s ease, box-shadow .25s ease; }
+.wpcf7 input:focus, .wpcf7 textarea:focus, .wpcf7 select:focus { box-shadow: 0 0 0 4px rgb(7 182 213 / .18); }
+.wpcf7 form .wpcf7-response-output { animation: sal-rise .4s var(--sal-ease) both; }
+.wpcf7-not-valid-tip { animation: sal-rise .3s var(--sal-ease) both; }
+
+/* ---------- 7. Smooth in-page anchors (e.g. "Explore Our Solutions") ---------- */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; scroll-padding-top: 96px; } }
+
+/* ---------- 8. Reduced motion: no movement, no fades, instant everything ---------- */
+@media (prefers-reduced-motion: reduce) {
+	.sal-js [data-sal], .sal-js [data-sal].is-in { opacity: 1 !important; translate: none !important; scale: none !important; transition: none !important; }
+	.sal-js .sarathi-hero-banner *, .sal-js .sarathi-inner-banner-text-content > *, .sal-js .sarathi-inner-banner-side-content,
+	.sal-js .sarathi-sol-hero__text > *, .sal-js .sarathi-sol-hero__media, .sal-js .sarathi-tr-single-hero .container > *,
+	.wpcf7 form .wpcf7-response-output, .wpcf7-not-valid-tip { animation: none !important; }
+	.sarathi-btn, .sarathi-header-cta-btn, .sarathi-cta-btn, .wpcf7-submit, .sarathi-footer-social-btn, .sarathi-social-links a { translate: none !important; scale: none !important; }
+	.sarathi-solution-card:hover .sarathi-solution-card__thumb, .cards-grid__item:hover .cards-grid__icon-wrapper img, .sarathi-training-card:hover .sarathi-training-card__icon { transform: none !important; }
+	.sarathi-sol-action-card:hover, .sarathi-sol-process-card:hover, .sarathi-tr-highlight-card:hover, .cards-grid__item:hover, .sarathi-training-card:hover { transform: none !important; }
+}

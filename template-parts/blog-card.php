@@ -59,9 +59,9 @@ if ( 'horizontal' === $card_mode ) : ?>
 		<div class="sarathi-blog-card__content">
 			<span class="sarathi-blog-card__cat-label"><?php echo esc_html( $category_name ); ?></span>
 
-			<h3 class="cards-grid__item-title sarathi-blog-card__title">
+			<h2 class="cards-grid__item-title sarathi-blog-card__title">
 				<a href="<?php echo esc_url( $post_link ); ?>"><?php echo esc_html( $post_title ); ?></a>
-			</h3>
+			</h2>
 
 			<div class="sarathi-blog-card__action">
 				<a href="<?php echo esc_url( $post_link ); ?>" class="cards-grid__item-link sarathi-blog-card__link">
@@ -91,9 +91,9 @@ if ( 'horizontal' === $card_mode ) : ?>
 			<span class="sarathi-blog-card__cat-label"><?php echo esc_html( $category_name ); ?></span>
 
 			<!-- Post Title -->
-			<h3 class="cards-grid__item-title sarathi-blog-card__title">
+			<h2 class="cards-grid__item-title sarathi-blog-card__title">
 				<a href="<?php echo esc_url( $post_link ); ?>"><?php echo esc_html( $post_title ); ?></a>
-			</h3>
+			</h2>
 
 			<!-- Post Excerpt -->
 			<?php if ( ! empty( $excerpt ) ) : ?>

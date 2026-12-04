@@ -52,7 +52,7 @@ $show_caption   = ( null === $show_caption || '' === $show_caption ) ? true : (b
 $show_date      = get_sub_field( 'show_date' );
 $show_date      = ( null === $show_date || '' === $show_date ) ? true : (bool) $show_date;
 
-$cta_button     = get_sub_field( 'cta_button' );
+$cta_button     = custom_theme_instagram_cta( get_sub_field( 'cta_button' ) );
 $signature_text = get_sub_field( 'signature_text' );
 
 // Retrieve cached posts
@@ -137,11 +137,13 @@ $has_posts = ! empty( $display_posts );
 
 		<!-- Instagram Media Grid -->
 		<?php if ( $has_posts ) : ?>
-			<div class="sarathi-insta-grid cols-<?php echo esc_attr( $columns ); ?>">
+			<?php $sal_track_id = $section_id . '-track'; ?>
+			<div class="sarathi-insta-carousel" data-sal-carousel role="region" aria-roledescription="carousel" aria-label="<?php esc_attr_e( 'Instagram posts', 'custom-theme' ); ?>">
+			<div class="sarathi-insta-grid is-carousel cols-<?php echo esc_attr( $columns ); ?>" id="<?php echo esc_attr( $sal_track_id ); ?>">
 				<?php foreach ( $display_posts as $post ) : 
 					$media_type = ! empty( $post['media_type'] ) ? $post['media_type'] : 'IMAGE';
 					$media_url  = ! empty( $post['thumbnail_url'] ) ? $post['thumbnail_url'] : ( ! empty( $post['media_url'] ) ? $post['media_url'] : '' );
-					$permalink  = ! empty( $post['permalink'] ) ? $post['permalink'] : 'https://www.instagram.com/';
+					$permalink  = ! empty( $post['permalink'] ) ? $post['permalink'] : custom_theme_social_urls()['instagram'];
 					$caption    = ! empty( $post['caption_excerpt'] ) ? $post['caption_excerpt'] : '';
 					$full_cap   = ! empty( $post['caption'] ) ? $post['caption'] : '';
 					$date       = ! empty( $post['formatted_date'] ) ? $post['formatted_date'] : '';
@@ -214,6 +216,11 @@ $has_posts = ! empty( $display_posts );
 					</article>
 				<?php endforeach; ?>
 			</div>
+			<div class="sarathi-insta-carousel-nav" hidden>
+				<button type="button" class="sarathi-insta-prev" aria-controls="<?php echo esc_attr( $sal_track_id ); ?>" aria-label="<?php esc_attr_e( 'Previous posts', 'custom-theme' ); ?>"><span aria-hidden="true">&larr;</span></button>
+				<button type="button" class="sarathi-insta-next" aria-controls="<?php echo esc_attr( $sal_track_id ); ?>" aria-label="<?php esc_attr_e( 'Next posts', 'custom-theme' ); ?>"><span aria-hidden="true">&rarr;</span></button>
+			</div>
+			</div>
 
 		<?php else : ?>
 			<!-- Graceful Fallback / Admin Notice -->
@@ -232,6 +239,11 @@ $has_posts = ! empty( $display_posts );
 							</p>
 						</div>
 					</div>
+				<?php else : ?>
+					<p class="sarathi-insta-public-empty">
+						<?php esc_html_e( 'Our latest posts are on Instagram.', 'custom-theme' ); ?>
+						<a href="<?php echo esc_url( custom_theme_social_urls()['instagram'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Follow @sarathiailabs', 'custom-theme' ); ?><span class="screen-reader-text"> <?php esc_html_e( '(opens in a new tab)', 'custom-theme' ); ?></span></a>
+					</p>
 				<?php endif; ?>
 			</div>
 		<?php endif; ?>

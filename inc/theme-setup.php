@@ -124,6 +124,16 @@ function custom_theme_enqueue_assets()
 		}
 	}
 
+	// Redesign layer: loads after all section styles so it can refine them.
+	if ( file_exists( $theme_dir . '/assets/css/redesign.css' ) ) {
+		wp_enqueue_style(
+			'custom-theme-redesign',
+			$theme_uri . '/assets/css/redesign.css',
+			array( 'custom-theme-main', 'custom-theme-hero-banner' ),
+			filemtime( $theme_dir . '/assets/css/redesign.css' )
+		);
+	}
+
 	// Always enqueue global section styles/scripts
 	wp_enqueue_style( 'custom-theme-header' );
 	wp_enqueue_style( 'custom-theme-footer' );
@@ -182,3 +192,132 @@ function custom_theme_blog_query_limit( $query ) {
 }
 add_action( 'pre_get_posts', 'custom_theme_blog_query_limit' );
 
+
+/**
+ * Performance: drop the emoji detection script/styles (unused by the design) and
+ * preconnect to the third-party hosts the theme already loads from.
+ */
+function custom_theme_disable_emoji() {
+	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+	remove_action( 'wp_print_styles', 'print_emoji_styles' );
+}
+add_action( 'init', 'custom_theme_disable_emoji' );
+
+/**
+ * Add preconnect resource hints for fonts and icon CDN.
+ *
+ * @param array  $urls          URLs to print.
+ * @param string $relation_type Relation type.
+ * @return array
+ */
+function custom_theme_resource_hints( $urls, $relation_type ) {
+	if ( 'preconnect' === $relation_type ) {
+		$urls[] = 'https://fonts.googleapis.com';
+		$urls[] = array(
+			'href'        => 'https://fonts.gstatic.com',
+			'crossorigin' => 'anonymous',
+		);
+		$urls[] = 'https://cdnjs.cloudflare.com';
+	}
+	return $urls;
+}
+add_filter( 'wp_resource_hints', 'custom_theme_resource_hints', 10, 2 );
+
+/**
+ * Favicon fallback: use the brand logo when no Site Icon is set in Appearance > Customize.
+ */
+function custom_theme_favicon_fallback() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	printf(
+		'<link rel="icon" type="image/webp" href="%s" />' . "\n",
+		esc_url( get_template_directory_uri() . '/assets/images/sarathi-logo-256.webp' )
+	);
+}
+add_action( 'wp_head', 'custom_theme_favicon_fallback', 5 );
+
+/**
+ * Official social profiles (single source of truth; used by the footer, contact card and Instagram sections).
+ * Change them here or with the `sarathi_social_urls` filter.
+ *
+ * @return array<string,string>
+ */
+function custom_theme_social_urls() {
+	return apply_filters(
+		'sarathi_social_urls',
+		array(
+			'linkedin'  => 'https://www.linkedin.com/company/sarathi-ai-labs/',
+			'instagram' => 'https://www.instagram.com/sarathiailabs',
+			'youtube'   => 'https://www.youtube.com/@vaibhav_arde',
+		)
+	);
+}
+
+/**
+ * Footer-style list of social links: LinkedIn, Instagram, YouTube (+ contact email).
+ *
+ * @return array<int,array<string,string>>
+ */
+function custom_theme_social_links() {
+	$urls = custom_theme_social_urls();
+	return array(
+		array( 'name' => 'LinkedIn', 'url' => $urls['linkedin'] ),
+		array( 'name' => 'Instagram', 'url' => $urls['instagram'] ),
+		array( 'name' => 'YouTube', 'url' => $urls['youtube'] ),
+		array( 'name' => 'Email', 'url' => 'mailto:support@sarathiailabs.com' ),
+	);
+}
+
+/**
+ * Instagram call-to-action: always points at the official profile; keeps an editor-supplied label/target.
+ *
+ * @param mixed $cta ACF link array or empty.
+ * @return array<string,string>
+ */
+function custom_theme_instagram_cta( $cta ) {
+	$urls = custom_theme_social_urls();
+	$cta  = is_array( $cta ) ? $cta : array();
+	return array(
+		'url'    => $urls['instagram'],
+		'title'  => ! empty( $cta['title'] ) ? $cta['title'] : __( 'View on Instagram', 'custom-theme' ),
+		'target' => '_blank',
+	);
+}
+
+/**
+ * Motion layer: tiny inline flag (no flash of hidden content), stylesheet and script.
+ * The flag is skipped for visitors who prefer reduced motion, and removed again after 4 s if animations.js never loads,
+ * so content can never stay hidden.
+ */
+function custom_theme_animation_flag() {
+	echo "<script>(function(d){if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){return;}d.classList.add('sal-js');window.__salFail=setTimeout(function(){d.classList.remove('sal-js');},4000);})(document.documentElement);</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}
+add_action( 'wp_head', 'custom_theme_animation_flag', 1 );
+
+/**
+ * Enqueue the motion layer after every other theme style so it can refine them.
+ */
+function custom_theme_enqueue_animations() {
+	$dir = get_template_directory();
+	$uri = get_template_directory_uri();
+	if ( file_exists( $dir . '/assets/css/animations.css' ) ) {
+		wp_enqueue_style( 'custom-theme-animations', $uri . '/assets/css/animations.css', array( 'custom-theme-redesign' ), filemtime( $dir . '/assets/css/animations.css' ) );
+	}
+	if ( file_exists( $dir . '/assets/css/3d.css' ) ) {
+		wp_enqueue_style( 'custom-theme-3d', $uri . '/assets/css/3d.css', array( 'custom-theme-animations' ), filemtime( $dir . '/assets/css/3d.css' ) );
+	}
+	if ( file_exists( $dir . '/assets/js/animations.js' ) ) {
+		wp_enqueue_script(
+			'custom-theme-animations',
+			$uri . '/assets/js/animations.js',
+			array(),
+			filemtime( $dir . '/assets/js/animations.js' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+}
+add_action( 'wp_enqueue_scripts', 'custom_theme_enqueue_animations', 30 );
