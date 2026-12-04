@@ -27,7 +27,7 @@ if ( ! apply_filters( 'custom_theme_show_client_logos', false ) ) {
 			array( 'label' => __( 'Business process automation', 'custom-theme' ), 'icon' => 'fa-diagram-project', 'url' => '/solutions/ai-powered-business-automation/' ),
 			array( 'label' => __( 'Playwright test automation', 'custom-theme' ), 'icon' => 'fa-clipboard-check', 'url' => '/solutions/548/' ),
 			array( 'label' => __( 'Modern web applications', 'custom-theme' ), 'icon' => 'fa-code', 'url' => '/services/' ),
-			array( 'label' => __( 'Claude Code & AI-assisted engineering', 'custom-theme' ), 'icon' => 'fa-terminal', 'url' => '/trainings/claude-code-masterclass/' ),
+			array( 'label' => __( 'Claude Code & AI engineering', 'custom-theme' ), 'icon' => 'fa-terminal', 'url' => '/trainings/claude-code-masterclass/' ),
 			array( 'label' => __( 'Corporate training', 'custom-theme' ), 'icon' => 'fa-graduation-cap', 'url' => '/trainings/' ),
 		)
 	);
