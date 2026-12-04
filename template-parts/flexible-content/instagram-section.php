@@ -101,7 +101,9 @@ $signature_text = get_sub_field( 'signature_text' );
 			} elseif ( shortcode_exists( 'instagram-feed' ) ) {
 				// Use the first feed that actually exists instead of a hard-coded ID (a missing ID prints "No feed with the ID 1 found").
 				global $wpdb;
-				$sal_sbi_feed_id = (int) $wpdb->get_var( "SELECT id FROM {$wpdb->prefix}sbi_feeds ORDER BY id ASC LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$sal_prev_suppress = $wpdb->suppress_errors( true ); // the table may not exist on every site
+				$sal_sbi_feed_id   = (int) $wpdb->get_var( "SELECT id FROM {$wpdb->prefix}sbi_feeds ORDER BY id ASC LIMIT 1" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+				$wpdb->suppress_errors( $sal_prev_suppress );
 				$sal_feed_shortcode = $sal_sbi_feed_id ? '[instagram-feed feed=' . $sal_sbi_feed_id . ']' : '[instagram-feed]';
 			}
 			if ( '' !== $sal_feed_shortcode ) :
