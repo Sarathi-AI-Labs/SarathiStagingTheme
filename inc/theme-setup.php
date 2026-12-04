@@ -304,6 +304,9 @@ function custom_theme_enqueue_animations() {
 	if ( file_exists( $dir . '/assets/css/animations.css' ) ) {
 		wp_enqueue_style( 'custom-theme-animations', $uri . '/assets/css/animations.css', array( 'custom-theme-redesign' ), filemtime( $dir . '/assets/css/animations.css' ) );
 	}
+	if ( file_exists( $dir . '/assets/css/3d.css' ) ) {
+		wp_enqueue_style( 'custom-theme-3d', $uri . '/assets/css/3d.css', array( 'custom-theme-animations' ), filemtime( $dir . '/assets/css/3d.css' ) );
+	}
 	if ( file_exists( $dir . '/assets/js/animations.js' ) ) {
 		wp_enqueue_script(
 			'custom-theme-animations',

@@ -349,7 +349,7 @@ else:
 		</div>
 
 		<!-- Main Content Layer -->
-		<div class="container sarathi-hero-container">
+		<div class="container sarathi-hero-container sal-hero-3d">
 			<div class="sarathi-hero-content">
 
 				<?php if (!empty($eyebrow)): ?>
@@ -389,6 +389,42 @@ else:
 					</div>
 				<?php endif; ?>
 
+			</div>
+
+			<?php // Decorative 3D scene (CSS only, hidden from assistive technology). ?>
+			<div class="sal-scene" aria-hidden="true">
+				<div class="sal-stage">
+					<div class="sal-floor"></div>
+					<div class="sal-card sal-card--flow">
+						<div class="sal-card__head"><i class="fa-solid fa-diagram-project"></i><span>Agentic workflow</span></div>
+						<div class="sal-flow">
+							<div class="sal-node"><i class="fa-solid fa-lightbulb"></i><span>Plan</span></div>
+							<div class="sal-link"></div>
+							<div class="sal-node"><i class="fa-solid fa-bolt"></i><span>Act</span></div>
+							<div class="sal-link"></div>
+							<div class="sal-node sal-node--human"><i class="fa-solid fa-user-check"></i><span>Approve</span></div>
+						</div>
+					</div>
+					<div class="sal-card sal-card--tests">
+						<div class="sal-card__head"><i class="fa-solid fa-clipboard-check"></i><span>Playwright tests</span></div>
+						<ul class="sal-rows">
+							<li><i class="fa-solid fa-circle-check"></i><b style="--w:78%"></b></li>
+							<li><i class="fa-solid fa-circle-check"></i><b style="--w:62%"></b></li>
+							<li><i class="fa-solid fa-circle-check"></i><b style="--w:88%"></b></li>
+							<li><i class="fa-solid fa-circle-check"></i><b style="--w:54%"></b></li>
+						</ul>
+					</div>
+					<div class="sal-card sal-card--chat">
+						<div class="sal-card__head"><i class="fa-solid fa-robot"></i><span>Ask Sarathi</span></div>
+						<div class="sal-bubble sal-bubble--in"></div>
+						<div class="sal-bubble sal-bubble--out"></div>
+						<div class="sal-typing"><i></i><i></i><i></i></div>
+					</div>
+					<div class="sal-orb sal-orb--cyan"></div>
+					<div class="sal-orb sal-orb--orange"></div>
+					<div class="sal-ring"></div>
+					<div class="sal-cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+				</div>
 			</div>
 		</div>
 
