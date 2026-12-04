@@ -70,3 +70,12 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 	}
 	.sal-depth-stack .sal-depth-card { transform: none !important; }
 }
+
+/* Hero headline: the light cyan gradient is below 3:1 on white, so use the deep brand teal. Applied per line so clipping works. */
+.sarathi-hero-gradient-text { background: none !important; -webkit-text-fill-color: initial; }
+.sarathi-hero-gradient-text .sarathi-hero-line {
+	color: #004b61;
+	background: linear-gradient(90deg, #004b61, #0a6f84);
+	-webkit-background-clip: text; background-clip: text;
+	-webkit-text-fill-color: transparent;
+}
