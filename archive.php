@@ -23,7 +23,7 @@ $categories     = get_categories(
 $search_query   = get_search_query();
 ?>
 
-<main id="primary" class="site-main sarathi-blog-archive">
+<div class="site-main sarathi-blog-archive">
 
 	<!-- Archive Hero Header Section -->
 	<header class="sarathi-blog-hero">
@@ -130,7 +130,7 @@ $search_query   = get_search_query();
 		</div>
 	</section>
 
-</main>
+</div>
 
 <?php
 get_footer();

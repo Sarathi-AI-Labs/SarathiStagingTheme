@@ -9,7 +9,7 @@
 
 $theme_uri = get_template_directory_uri();
 $section_settings = custom_theme_get_section_settings();
-$section_id = !empty($section_settings['id']) ? $section_settings['id'] : 'cards-grid';
+$section_id = !empty($section_settings['id']) ? $section_settings['id'] : 'cards-grid-' . get_row_index();
 $section_class_base = !empty($section_settings['class']) ? ' ' . $section_settings['class'] : '';
 $section_style = !empty($section_settings['style']) ? ' style="' . esc_attr($section_settings['style']) . '"' : '';
 

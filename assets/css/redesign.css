@@ -173,3 +173,14 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 
 /* "View all" outline buttons: deep teal text/border (cyan text was ~2.3:1 on white) */
 .sarathi-btn-outline-solutions { color: var(--sal-teal) !important; border-color: var(--sal-teal) !important; min-height: 48px; }
+
+/* WCAG 2.2 target size (2.5.8): standalone links get at least a 24px tall hit area; card/CTA links 44px */
+.sarathi-footer-nav-list a, .sarathi-footer-cta-link, .cards-grid__footer a, .sarathi-header a { display: inline-flex; align-items: center; min-height: 24px; }
+.sarathi-solution-card__link, .sarathi-training-explore-link, .sarathi-training-card__action { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Controls whose own CSS removes the outline: restore a two-ring focus indicator (works on light and dark backgrounds) */
+.sarathi-header-toggle:focus-visible, .sarathi-launcher-btn:focus-visible, .sarathi-gate-input:focus-visible,
+.sarathi-textarea:focus-visible, .sarathi-recommend-chip-btn:focus-visible,
+.sarathi-blog-search-input:focus-visible, .sarathi-blog-cat-select:focus-visible, .sarathi-inline-edit-input:focus-visible {
+	outline: 3px solid #004b61 !important; outline-offset: 2px !important; box-shadow: 0 0 0 6px #fff !important;
+}

@@ -24,7 +24,7 @@ $rendered_cards_grid = in_array( 'cards_grid', $archive_render['rendered_layouts
 
 	<?php if ( ! $rendered_cards_grid ) : ?>
 		<!-- Dynamic Solutions Grid (CPT Query) -->
-		<main class="sarathi-sol-archive-body" style="padding-bottom: 5rem; padding-top: 3.5rem;">
+		<div class="sarathi-sol-archive-body" style="padding-bottom: 5rem; padding-top: 3.5rem;">
 			<div class="container sarathi-section-container">
 				
 				<?php if ( have_posts() ) : ?>
@@ -104,7 +104,7 @@ $rendered_cards_grid = in_array( 'cards_grid', $archive_render['rendered_layouts
 				<?php endif; ?>
 
 			</div>
-		</main>
+		</div>
 	<?php endif; ?>
 
 </div>

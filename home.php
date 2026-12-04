@@ -31,7 +31,7 @@ $categories     = get_categories(
 $archive_render = custom_theme_render_archive_flexible_content( 'blog' );
 ?>
 
-<main id="primary" class="site-main sarathi-blog-archive">
+<div class="site-main sarathi-blog-archive">
 
 	<!-- Blog Cards Grid -->
 	<section class="cards-grid cards-grid--blog" id="blog-posts-grid" style="padding-top: 3.5rem;">
@@ -138,7 +138,7 @@ $archive_render = custom_theme_render_archive_flexible_content( 'blog' );
 		</div>
 	</section>
 
-</main>
+</div>
 
 <?php
 get_footer();
