@@ -79,3 +79,97 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 	-webkit-background-clip: text; background-clip: text;
 	-webkit-text-fill-color: transparent;
 }
+
+/* ==========================================================================
+   Homepage sections — calm editorial rhythm, light depth
+   ========================================================================== */
+.cards-grid, .sarathi-training-section { padding-block: clamp(56px, 8vw, 104px) !important; }
+
+/* Section headers */
+.cards-grid__header { max-width: 760px; margin-inline: auto; text-align: center; }
+.cards-grid__eyebrow, .sarathi-training-eyebrow {
+	display: inline-flex; align-items: center; gap: 10px;
+	color: var(--sal-cyan-text) !important; font-weight: 600; font-size: .8125rem;
+	letter-spacing: .14em; text-transform: uppercase;
+}
+.cards-grid__eyebrow::before, .sarathi-training-eyebrow::before {
+	content: ""; width: 28px; height: 2px; background: var(--sal-cyan); border-radius: 2px;
+}
+.cards-grid__title, .sarathi-training-title {
+	color: var(--sal-ink) !important; letter-spacing: -.02em; line-height: 1.12; text-wrap: balance;
+}
+.cards-grid__description, .sarathi-training-desc { color: #35505a !important; line-height: 1.65; }
+
+/* Card grids */
+.cards-grid__list {
+	display: grid !important; gap: clamp(16px, 2.4vw, 28px);
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.cards-grid__item {
+	background: var(--sal-surface); border: 1px solid var(--sal-line);
+	border-radius: var(--sal-radius); box-shadow: var(--sal-shadow-1);
+	transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.cards-grid__item:hover { transform: translateY(-4px); box-shadow: var(--sal-shadow-2); border-color: #a9d3da; }
+.cards-grid__item-title { color: var(--sal-ink) !important; letter-spacing: -.01em; }
+.cards-grid__item-desc { color: #3f5a64 !important; line-height: 1.6; }
+
+/* Solutions: three wider cards */
+.cards-grid--solutions .cards-grid__list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.sarathi-solution-card__thumb { border-radius: calc(var(--sal-radius) - 4px); }
+.sarathi-solution-card__link { color: var(--sal-teal) !important; font-weight: 600; text-underline-offset: 4px; }
+
+/* Trainings: info left, cards right, soft tinted panel */
+.sarathi-training-section { background: linear-gradient(180deg, #fff 0%, var(--sal-tint) 100%); }
+.sarathi-training-card {
+	background: var(--sal-surface); border: 1px solid var(--sal-line);
+	border-radius: var(--sal-radius); box-shadow: var(--sal-shadow-1);
+	transition: transform .25s ease, box-shadow .25s ease;
+}
+.sarathi-training-card:hover { transform: translateY(-3px); box-shadow: var(--sal-shadow-2); }
+.sarathi-training-card__title { color: var(--sal-ink) !important; }
+.sarathi-training-card__desc { color: #3f5a64 !important; }
+.sarathi-training-explore-link { color: var(--sal-teal) !important; font-weight: 600; text-underline-offset: 4px; }
+
+/* "Why choose us": numbered editorial list on a tinted band */
+.cards-grid--minimal { background: var(--sal-tint); counter-reset: why; }
+.cards-grid--minimal .cards-grid__item { counter-increment: why; position: relative; padding-top: 44px; }
+.cards-grid--minimal .cards-grid__item::before {
+	content: "0" counter(why); position: absolute; top: 16px; left: 20px;
+	font-size: .8125rem; font-weight: 700; letter-spacing: .1em; color: var(--sal-cyan-text);
+}
+
+/* Closing CTA: deep teal panel with layered depth */
+.sarathi-cta-section.layout-banner {
+	background: radial-gradient(80% 120% at 85% 0%, rgb(7 182 213 / .28), transparent 60%),
+	            linear-gradient(135deg, #003647, #004b61) !important;
+	color: #fff;
+}
+.sarathi-cta-section.layout-banner :is(h2, h3, p, .sarathi-cta-description) { color: #fff !important; }
+.sarathi-cta-section.layout-banner :is(.sarathi-eyebrow, [class*="eyebrow"]) { color: #8fe3f2 !important; }
+.sarathi-cta-section.layout-banner .btn, .sarathi-cta-section.layout-banner a.sarathi-btn {
+	background: #fff !important; color: var(--sal-teal) !important; border-radius: 999px; min-height: 48px; font-weight: 600;
+}
+
+/* Minimal ("why choose us") variant: five equal cards, resets legacy flex/divider rules */
+.cards-grid--minimal .cards-grid__list { grid-template-columns: 1fr; gap: clamp(16px, 2vw, 24px); }
+@media (min-width: 640px)  { .cards-grid--minimal .cards-grid__list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .cards-grid--minimal .cards-grid__list { grid-template-columns: repeat(5, 1fr); } }
+.cards-grid--minimal .cards-grid__item { max-width: none !important; border: 1px solid var(--sal-line) !important; padding: 44px 20px 24px !important; text-align: left; align-items: flex-start; }
+.cards-grid--minimal .cards-grid__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 1024px) { .cards-grid--minimal .cards-grid__item:last-child:nth-child(odd) { grid-column: auto; } }
+.cards-grid--minimal .cards-grid__icon-wrapper { display: none; } /* icons are decorative here; numbering carries the structure */
+.cards-grid--minimal .cards-grid__item-title { font-size: 1.0625rem; }
+.cards-grid--minimal .cards-grid__item-desc { font-size: .9375rem; }
+
+/* CTA banner: replace the cyan inner gradient (white text on it was ~2.3:1) with a translucent panel on deep teal */
+.sarathi-cta-section.layout-banner .sarathi-cta-container {
+	background: rgb(255 255 255 / .06) !important; border: 1px solid rgb(255 255 255 / .2);
+	border-radius: 24px; box-shadow: 0 24px 48px -24px rgb(0 0 0 / .45);
+}
+.sarathi-cta-section.layout-banner .sarathi-cta-buttons a { background: #fff !important; color: var(--sal-teal) !important; border-radius: 999px; min-height: 48px; font-weight: 600; }
+.sarathi-cta-section.layout-banner .sarathi-cta-buttons a:hover { background: #e6f7fa !important; }
+.sarathi-cta-section.layout-banner .sarathi-cta-text-wrap > :first-child:not(h2) { color: #9be7f4 !important; }
+
+/* "View all" outline buttons: deep teal text/border (cyan text was ~2.3:1 on white) */
+.sarathi-btn-outline-solutions { color: var(--sal-teal) !important; border-color: var(--sal-teal) !important; min-height: 48px; }
