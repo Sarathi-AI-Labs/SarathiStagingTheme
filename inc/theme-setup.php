@@ -236,3 +236,51 @@ function custom_theme_favicon_fallback() {
 	);
 }
 add_action( 'wp_head', 'custom_theme_favicon_fallback', 5 );
+
+/**
+ * Official social profiles (single source of truth; used by the footer, contact card and Instagram sections).
+ * Change them here or with the `sarathi_social_urls` filter.
+ *
+ * @return array<string,string>
+ */
+function custom_theme_social_urls() {
+	return apply_filters(
+		'sarathi_social_urls',
+		array(
+			'linkedin'  => 'https://www.linkedin.com/company/sarathi-ai-labs/',
+			'instagram' => 'https://www.instagram.com/sarathiailabs',
+			'youtube'   => 'https://www.youtube.com/@vaibhav_arde',
+		)
+	);
+}
+
+/**
+ * Footer-style list of social links: LinkedIn, Instagram, YouTube (+ contact email).
+ *
+ * @return array<int,array<string,string>>
+ */
+function custom_theme_social_links() {
+	$urls = custom_theme_social_urls();
+	return array(
+		array( 'name' => 'LinkedIn', 'url' => $urls['linkedin'] ),
+		array( 'name' => 'Instagram', 'url' => $urls['instagram'] ),
+		array( 'name' => 'YouTube', 'url' => $urls['youtube'] ),
+		array( 'name' => 'Email', 'url' => 'mailto:support@sarathiailabs.com' ),
+	);
+}
+
+/**
+ * Instagram call-to-action: always points at the official profile; keeps an editor-supplied label/target.
+ *
+ * @param mixed $cta ACF link array or empty.
+ * @return array<string,string>
+ */
+function custom_theme_instagram_cta( $cta ) {
+	$urls = custom_theme_social_urls();
+	$cta  = is_array( $cta ) ? $cta : array();
+	return array(
+		'url'    => $urls['instagram'],
+		'title'  => ! empty( $cta['title'] ) ? $cta['title'] : __( 'View on Instagram', 'custom-theme' ),
+		'target' => '_blank',
+	);
+}

@@ -314,3 +314,16 @@ body .cards-grid--minimal .cards-grid__item:hover { transform: translateY(-3px);
 .sarathi-blog-no-results__icon svg, .sarathi-blog-no-results svg { width: 32px !important; height: 32px !important; max-width: 32px; flex: none; }
 .sarathi-blog-no-results h2 { margin: 0 0 8px; font-size: 1.5rem; color: var(--sal-ink); }
 .sarathi-blog-no-results p { margin: 0 0 20px; color: #3f5a64; line-height: 1.6; }
+
+/* Form submit buttons (Contact Form 7): brand orange with dark ink text; white on the old light cyan was ~2.4:1 */
+body .wpcf7 input[type="submit"], body .wpcf7-submit, body .sarathi-form-submit {
+	background: var(--sal-orange) !important; color: var(--sal-on-orange) !important; border: 0 !important;
+	min-height: 48px; padding-inline: 28px; border-radius: 999px; font-weight: 700; cursor: pointer;
+}
+body .wpcf7 input[type="submit"]:hover, body .wpcf7-submit:hover, body .sarathi-form-submit:hover { background: var(--sal-orange-400) !important; }
+body .wpcf7 input[type="submit"]:disabled, body .wpcf7-submit:disabled { opacity: .6; cursor: not-allowed; }
+
+/* Instagram section: readable signature, brand-orange button (the stock orange-to-purple gradient was off-brand and low contrast) */
+.sarathi-instagram-signature { color: var(--sal-cyan-700) !important; opacity: 1 !important; }
+body .sarathi-instagram-cta .sarathi-btn-gradient { background: var(--sal-orange) !important; color: var(--sal-on-orange) !important; font-weight: 700; border-radius: 999px; }
+body .sarathi-instagram-cta .sarathi-btn-gradient:hover { background: var(--sal-orange-400) !important; }

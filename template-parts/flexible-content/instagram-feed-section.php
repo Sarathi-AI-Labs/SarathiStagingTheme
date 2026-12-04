@@ -52,7 +52,7 @@ $show_caption   = ( null === $show_caption || '' === $show_caption ) ? true : (b
 $show_date      = get_sub_field( 'show_date' );
 $show_date      = ( null === $show_date || '' === $show_date ) ? true : (bool) $show_date;
 
-$cta_button     = get_sub_field( 'cta_button' );
+$cta_button     = custom_theme_instagram_cta( get_sub_field( 'cta_button' ) );
 $signature_text = get_sub_field( 'signature_text' );
 
 // Retrieve cached posts
@@ -141,7 +141,7 @@ $has_posts = ! empty( $display_posts );
 				<?php foreach ( $display_posts as $post ) : 
 					$media_type = ! empty( $post['media_type'] ) ? $post['media_type'] : 'IMAGE';
 					$media_url  = ! empty( $post['thumbnail_url'] ) ? $post['thumbnail_url'] : ( ! empty( $post['media_url'] ) ? $post['media_url'] : '' );
-					$permalink  = ! empty( $post['permalink'] ) ? $post['permalink'] : 'https://www.instagram.com/';
+					$permalink  = ! empty( $post['permalink'] ) ? $post['permalink'] : custom_theme_social_urls()['instagram'];
 					$caption    = ! empty( $post['caption_excerpt'] ) ? $post['caption_excerpt'] : '';
 					$full_cap   = ! empty( $post['caption'] ) ? $post['caption'] : '';
 					$date       = ! empty( $post['formatted_date'] ) ? $post['formatted_date'] : '';

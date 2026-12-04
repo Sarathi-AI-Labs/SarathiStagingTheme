@@ -64,27 +64,8 @@ if ( empty( $footer_brand_name ) && '' !== $footer_brand_name ) {
 	$footer_brand_name = ! empty( $header_logo_text ) ? $header_logo_text : 'Sarathi AI Labs';
 }
 
-// Default Social Links if empty
-if ( empty( $footer_social_links ) || ! is_array( $footer_social_links ) ) {
-	$footer_social_links = array(
-		array(
-			'name' => 'LinkedIn',
-			'url'  => 'https://linkedin.com',
-		),
-		array(
-			'name' => 'X',
-			'url'  => 'https://x.com',
-		),
-		array(
-			'name' => 'YouTube',
-			'url'  => 'https://youtube.com',
-		),
-		array(
-			'name' => 'Email',
-			'url'  => 'mailto:contact@sarathiailabs.com',
-		),
-	);
-}
+// Social links: official profiles (see custom_theme_social_urls() in inc/theme-setup.php).
+$footer_social_links = custom_theme_social_links();
 
 // Helper function to render social SVG icons cleanly
 if ( ! function_exists( 'sarathi_render_social_icon' ) ) {
@@ -221,7 +202,8 @@ $footer_copyright = str_replace( '{year}', gmdate( 'Y' ), $footer_copyright );
 							$s_url  = ! empty( $social['url'] ) ? $social['url'] : '#';
 							$s_icon = ! empty( $social['icon'] ) ? $social['icon'] : null;
 							?>
-							<a href="<?php echo esc_url( $s_url ); ?>" target="_blank" rel="noopener noreferrer" class="sarathi-footer-social-btn" aria-label="<?php echo esc_attr( $s_name ); ?>" title="<?php echo esc_attr( $s_name ); ?>">
+							<?php $s_is_mail = 0 === strpos( $s_url, 'mailto:' ); ?>
+							<a href="<?php echo esc_url( $s_url, array( 'http', 'https', 'mailto' ) ); ?>"<?php echo $s_is_mail ? '' : ' target="_blank" rel="noopener noreferrer"'; ?> class="sarathi-footer-social-btn" aria-label="<?php echo esc_attr( $s_is_mail ? $s_name : sprintf( /* translators: %s: social network name */ __( '%s (opens in a new tab)', 'custom-theme' ), $s_name ) ); ?>" title="<?php echo esc_attr( $s_name ); ?>">
 								<?php if ( ! empty( $s_icon ) && is_array( $s_icon ) && ! empty( $s_icon['url'] ) ) : ?>
 									<img src="<?php echo esc_url( $s_icon['url'] ); ?>" alt="<?php echo esc_attr( $s_name ); ?>" class="sarathi-social-custom-img" />
 								<?php else : ?>

@@ -16,7 +16,7 @@ $section_class    = ! empty( $section_settings['class'] ) ? ' ' . $section_setti
 $section_style = !empty($section_settings['style']) ? ' style="' . esc_attr($section_settings['style']) . '"' : '';
 
 $description    = get_sub_field( 'description' );
-$cta_button     = get_sub_field( 'cta_button' );
+$cta_button     = custom_theme_instagram_cta( get_sub_field( 'cta_button' ) );
 $features       = get_sub_field( 'features_list' );
 $signature_text = get_sub_field( 'signature_text' );
 
@@ -92,9 +92,11 @@ $signature_text = get_sub_field( 'signature_text' );
 		</div>
 		
 		<div class="sarathi-instagram-right">
+			<?php if ( shortcode_exists( 'instagram-feed' ) ) : // Render the feed only when the Instagram Feed plugin is active (avoids printing the raw shortcode). ?>
 			<div class="sarathi-instagram-feed-wrapper">
 				<?php echo do_shortcode( '[instagram-feed feed=1 num=6 cols=3]' ); ?>
 			</div>
+			<?php endif; ?>
 		</div>
 
 	</div>

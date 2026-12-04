@@ -207,10 +207,11 @@ $layout_class = ' sarathi-form-layout-' . sanitize_html_class( $form_layout );
 			$contact_hours  = get_sub_field( 'contact_card_hours' );
 			$show_social    = get_sub_field( 'show_social_links' );
 			
-			// Social Links
-			$social_linkedin = get_sub_field( 'social_linkedin' );
-			$social_twitter  = get_sub_field( 'social_twitter' );
-			$social_youtube  = get_sub_field( 'social_youtube' );
+			// Social Links: official profiles (see custom_theme_social_urls()).
+			$sal_social       = custom_theme_social_urls();
+			$social_linkedin  = $sal_social['linkedin'];
+			$social_instagram = $sal_social['instagram'];
+			$social_youtube   = $sal_social['youtube'];
 			$social_email_link = get_sub_field( 'social_email' );
 			?>
 
@@ -318,17 +319,17 @@ $layout_class = ' sarathi-form-layout-' . sanitize_html_class( $form_layout );
 										<strong>Follow Us</strong>
 										<div class="sarathi-social-links">
 											<?php if ( ! empty( $social_linkedin ) ) : ?>
-												<a href="<?php echo esc_url( $social_linkedin ); ?>" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+												<a href="<?php echo esc_url( $social_linkedin ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'LinkedIn (opens in a new tab)', 'custom-theme' ); ?>">
 													<i class="fa-brands fa-linkedin-in"></i>
 												</a>
 											<?php endif; ?>
-											<?php if ( ! empty( $social_twitter ) ) : ?>
-												<a href="<?php echo esc_url( $social_twitter ); ?>" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
-													<i class="fa-brands fa-x-twitter"></i>
+											<?php if ( ! empty( $social_instagram ) ) : ?>
+												<a href="<?php echo esc_url( $social_instagram ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'Instagram (opens in a new tab)', 'custom-theme' ); ?>">
+													<i class="fa-brands fa-instagram" aria-hidden="true"></i>
 												</a>
 											<?php endif; ?>
 											<?php if ( ! empty( $social_youtube ) ) : ?>
-												<a href="<?php echo esc_url( $social_youtube ); ?>" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+												<a href="<?php echo esc_url( $social_youtube ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php esc_attr_e( 'YouTube (opens in a new tab)', 'custom-theme' ); ?>">
 													<i class="fa-brands fa-youtube"></i>
 												</a>
 											<?php endif; ?>
