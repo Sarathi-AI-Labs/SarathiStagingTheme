@@ -290,3 +290,18 @@ html:root { --sarathi-primary: #047386; --sarathi-primary-hover: #035a69; }
 }
 /* Active-link underline sits on the link, not on its tall hit area */
 .sarathi-header-nav a[aria-current="page"], .sarathi-header-nav li.current_page_item > a, .sarathi-header-nav li.current-menu-item > a { box-shadow: none !important; text-decoration: underline; text-decoration-color: var(--sal-orange); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+
+
+/* "Why / what sets us apart" cards: real gaps, fill the row for any card count (3-6), consistent left alignment, no dead space in title-only cards */
+body .cards-grid--minimal .cards-grid__list {
+	display: grid !important; gap: clamp(16px, 2vw, 24px) !important;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)) !important;
+	justify-content: stretch;
+}
+body .cards-grid--minimal .cards-grid__item { max-width: none !important; width: auto; text-align: left !important; align-items: flex-start !important; justify-content: flex-start; min-height: 0; }
+body .cards-grid--minimal .cards-grid__item:last-child:nth-child(odd) { grid-column: auto; }
+body .cards-grid--minimal .cards-grid__content { text-align: left !important; align-items: flex-start !important; width: 100%; }
+body .cards-grid--minimal .cards-grid__item-title { text-align: left !important; margin: 0 0 .5rem; }
+body .cards-grid--minimal .cards-grid__item-desc { text-align: left !important; margin: 0; }
+body .cards-grid--minimal .cards-grid__item { padding: 48px 22px 26px !important; }
+body .cards-grid--minimal .cards-grid__item:hover { transform: translateY(-3px); }
