@@ -284,3 +284,37 @@ function custom_theme_instagram_cta( $cta ) {
 		'target' => '_blank',
 	);
 }
+
+/**
+ * Motion layer: tiny inline flag (no flash of hidden content), stylesheet and script.
+ * The flag is skipped for visitors who prefer reduced motion, and removed again after 4 s if animations.js never loads,
+ * so content can never stay hidden.
+ */
+function custom_theme_animation_flag() {
+	echo "<script>(function(d){if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){return;}d.classList.add('sal-js');window.__salFail=setTimeout(function(){d.classList.remove('sal-js');},4000);})(document.documentElement);</script>\n"; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}
+add_action( 'wp_head', 'custom_theme_animation_flag', 1 );
+
+/**
+ * Enqueue the motion layer after every other theme style so it can refine them.
+ */
+function custom_theme_enqueue_animations() {
+	$dir = get_template_directory();
+	$uri = get_template_directory_uri();
+	if ( file_exists( $dir . '/assets/css/animations.css' ) ) {
+		wp_enqueue_style( 'custom-theme-animations', $uri . '/assets/css/animations.css', array( 'custom-theme-redesign' ), filemtime( $dir . '/assets/css/animations.css' ) );
+	}
+	if ( file_exists( $dir . '/assets/js/animations.js' ) ) {
+		wp_enqueue_script(
+			'custom-theme-animations',
+			$uri . '/assets/js/animations.js',
+			array(),
+			filemtime( $dir . '/assets/js/animations.js' ),
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+}
+add_action( 'wp_enqueue_scripts', 'custom_theme_enqueue_animations', 30 );
