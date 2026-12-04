@@ -184,3 +184,6 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 .sarathi-blog-search-input:focus-visible, .sarathi-blog-cat-select:focus-visible, .sarathi-inline-edit-input:focus-visible {
 	outline: 3px solid #004b61 !important; outline-offset: 2px !important; box-shadow: 0 0 0 6px #fff !important;
 }
+
+/* Navigation touch targets: 44px rows in the mobile menu and header CTA */
+.sarathi-header-nav a, .sarathi-header-cta-btn { display: inline-flex; align-items: center; min-height: 44px; }

@@ -192,3 +192,33 @@ function custom_theme_blog_query_limit( $query ) {
 }
 add_action( 'pre_get_posts', 'custom_theme_blog_query_limit' );
 
+
+/**
+ * Performance: drop the emoji detection script/styles (unused by the design) and
+ * preconnect to the third-party hosts the theme already loads from.
+ */
+function custom_theme_disable_emoji() {
+	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+	remove_action( 'wp_print_styles', 'print_emoji_styles' );
+}
+add_action( 'init', 'custom_theme_disable_emoji' );
+
+/**
+ * Add preconnect resource hints for fonts and icon CDN.
+ *
+ * @param array  $urls          URLs to print.
+ * @param string $relation_type Relation type.
+ * @return array
+ */
+function custom_theme_resource_hints( $urls, $relation_type ) {
+	if ( 'preconnect' === $relation_type ) {
+		$urls[] = 'https://fonts.googleapis.com';
+		$urls[] = array(
+			'href'        => 'https://fonts.gstatic.com',
+			'crossorigin' => 'anonymous',
+		);
+		$urls[] = 'https://cdnjs.cloudflare.com';
+	}
+	return $urls;
+}
+add_filter( 'wp_resource_hints', 'custom_theme_resource_hints', 10, 2 );
