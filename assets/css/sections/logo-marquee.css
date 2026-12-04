@@ -82,3 +82,27 @@
 }
 
 
+
+/* -------------------------------------------------------------
+   Focus strip (replaces the unverified "Trusted by" logo row)
+------------------------------------------------------------- */
+.sarathi-focus-strip { padding: clamp(28px, 4vw, 44px) 16px; background: #fff; border-block: 1px solid var(--sal-line, #d6e7ea); }
+.sarathi-focus-strip__title {
+	margin: 0 0 18px; text-align: center; font-size: .8125rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+	color: var(--sal-cyan-700, #047386); font-family: inherit;
+}
+.sarathi-focus-strip__list { list-style: none; margin: 0 auto; padding: 0; max-width: 880px; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 14px; }
+.sal-focus-pill {
+	display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 18px 8px 14px; border-radius: 999px;
+	background: var(--sal-cyan-50, #ecfafd); border: 1px solid var(--sal-cyan-100, #d0f1f8); color: var(--sal-ink, #0b2a35);
+	font-size: .9375rem; font-weight: 600; text-decoration: none; line-height: 1.2;
+	transition: translate .25s cubic-bezier(.2, .7, .2, 1), background-color .2s ease, border-color .2s ease, box-shadow .25s ease;
+}
+.sal-focus-pill i { color: var(--sal-cyan-700, #047386); font-size: 1rem; width: 1.1em; text-align: center; transition: color .2s ease; }
+.sal-focus-pill:hover, .sal-focus-pill:focus-visible { background: #fff; border-color: var(--sal-orange, #f87103); translate: 0 -2px; box-shadow: 0 10px 22px -14px rgb(2 64 75 / .5); }
+.sal-focus-pill:hover i, .sal-focus-pill:focus-visible i { color: var(--sal-orange-700, #a84a00); }
+@media (max-width: 640px) {
+	.sarathi-focus-strip__list { justify-content: flex-start; gap: 10px; }
+	.sal-focus-pill { font-size: .875rem; padding: 8px 14px 8px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .sal-focus-pill { transition: none; } .sal-focus-pill:hover { translate: none; } }

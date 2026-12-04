@@ -31,7 +31,7 @@
 	var groups = [
 		'.cards-grid__item', '.sarathi-training-card', '.sarathi-sol-action-card', '.sarathi-sol-process-card', '.sarathi-tr-highlight-card',
 		'.sarathi-tr-module-item', '.sarathi-contact-card-item', '.sarathi-footer-col', '.sarathi-blog-card', '.sarathi-job-card',
-		'.sarathi-solution-card'
+		'.sarathi-solution-card', '.sal-focus-pill'
 	];
 
 	var seen = new WeakSet();
