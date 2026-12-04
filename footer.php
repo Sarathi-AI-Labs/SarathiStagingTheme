@@ -53,8 +53,10 @@ if ( empty( $footer_logo_url ) && get_theme_mod( 'custom_logo' ) ) {
 	$footer_logo_url = wp_get_attachment_image_url( get_theme_mod( 'custom_logo' ), 'full' );
 }
 
+$sal_footer_default_logo = false;
 if ( empty( $footer_logo_url ) ) {
-	$footer_logo_url = get_template_directory_uri() . '/assets/images/logo.avif';
+	$sal_footer_default_logo = true;
+	$footer_logo_url         = get_template_directory_uri() . '/assets/images/sarathi-logo-256.webp';
 }
 
 if ( empty( $footer_brand_name ) && '' !== $footer_brand_name ) {
@@ -203,10 +205,10 @@ $footer_copyright = str_replace( '{year}', gmdate( 'Y' ), $footer_copyright );
 				<div class="sarathi-footer-brand-header">
 					<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="sarathi-footer-logo-link" aria-label="<?php echo esc_attr( $footer_brand_name ); ?>">
 						<?php if ( ! empty( $footer_logo_url ) ) : ?>
-							<img src="<?php echo esc_url( $footer_logo_url ); ?>" alt="<?php echo esc_attr( $footer_logo_alt ); ?>" class="sarathi-footer-logo-img" />
+							<img src="<?php echo esc_url( $footer_logo_url ); ?>" alt="<?php echo $sal_footer_default_logo ? '' : esc_attr( $footer_logo_alt ); ?>" class="sarathi-footer-logo-img<?php echo $sal_footer_default_logo ? ' is-brand-logo' : ''; ?>" width="72" height="68" loading="lazy" />
 						<?php endif; ?>
 						<?php if ( ! empty( $footer_brand_name ) ) : ?>
-							<span class="sarathi-footer-brand-name"><?php echo esc_html( $footer_brand_name ); ?></span>
+							<span class="sarathi-footer-brand-name<?php echo $sal_footer_default_logo ? ' sal-sr-only' : ''; ?>"><?php echo esc_html( $footer_brand_name ); ?></span>
 						<?php endif; ?>
 					</a>
 				</div>

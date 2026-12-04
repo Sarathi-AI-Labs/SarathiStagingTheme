@@ -5,16 +5,22 @@
  */
 :root {
 	--sal-ink: #0b2a35;          /* body-strong text, 14:1 on white */
-	--sal-teal: #004b61;         /* existing --color-secondary */
+	--sal-teal: #035a69;         /* existing --color-secondary */
 	--sal-cyan: #07b6d5;         /* existing --color-primary (decorative only on light bg) */
-	--sal-cyan-text: #0a6f84;    /* AA text colour for cyan on light backgrounds */
+	--sal-cyan-text: #047386;    /* AA text colour for cyan on light backgrounds */
 	--sal-surface: #ffffff;
 	--sal-tint: #f0f9fa;
 	--sal-line: #d6e7ea;
 	--sal-radius: 16px;
 	--sal-shadow-1: 0 1px 2px rgb(0 40 52 / .06), 0 8px 24px -12px rgb(0 40 52 / .18);
 	--sal-shadow-2: 0 2px 4px rgb(0 40 52 / .06), 0 24px 48px -20px rgb(0 40 52 / .30);
-	--sal-focus: 0 0 0 3px #fff, 0 0 0 6px #004b61;
+	--sal-focus: 0 0 0 3px #fff, 0 0 0 6px #035a69;
+	/* Brand palette: primary Orange #F87103 and Cyan #07B6D5, with shades */
+	--sal-orange: #f87103; --sal-orange-50: #fff5ec; --sal-orange-100: #ffe6d0; --sal-orange-200: #ffcca1; --sal-orange-300: #ffab68;
+	--sal-orange-400: #fc8a30; --sal-orange-600: #d45d00; --sal-orange-700: #a84a00; --sal-orange-800: #7f3800;
+	--sal-cyan-50: #ecfafd; --sal-cyan-100: #d0f1f8; --sal-cyan-200: #a1e3f0; --sal-cyan-300: #6fd3e7; --sal-cyan-400: #3ac4df;
+	--sal-cyan-600: #0592ab; --sal-cyan-700: #047386; --sal-cyan-800: #035a69; --sal-cyan-900: #02404b;
+	--sal-on-orange: #1f1300; /* text on #f87103: 6.4:1 (white would be 2.9:1) */
 }
 
 /* Skip link */
@@ -47,7 +53,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 /* Buttons: one clear primary, one quiet secondary, 44px touch targets */
 .sarathi-hero-btn-primary, .sarathi-hero-btn-secondary { min-height: 48px; border-radius: 999px; }
 .sarathi-hero-btn-primary { background: var(--sal-teal) !important; color: #fff !important; box-shadow: var(--sal-shadow-1); }
-.sarathi-hero-btn-primary:hover { background: #003647 !important; box-shadow: var(--sal-shadow-2); }
+.sarathi-hero-btn-primary:hover { background: #02404b !important; box-shadow: var(--sal-shadow-2); }
 .sarathi-hero-btn-secondary { color: var(--sal-teal) !important; border: 1.5px solid var(--sal-teal) !important; background: transparent !important; }
 
 /* Subtle depth: layered cards, gentle perspective, CSS only, optional */
@@ -74,8 +80,8 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 /* Hero headline: the light cyan gradient is below 3:1 on white, so use the deep brand teal. Applied per line so clipping works. */
 .sarathi-hero-gradient-text { background: none !important; -webkit-text-fill-color: initial; }
 .sarathi-hero-gradient-text .sarathi-hero-line {
-	color: #004b61;
-	background: linear-gradient(90deg, #004b61, #0a6f84);
+	color: #035a69;
+	background: linear-gradient(90deg, #035a69, #047386);
 	-webkit-background-clip: text; background-clip: text;
 	-webkit-text-fill-color: transparent;
 }
@@ -142,11 +148,11 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 /* Closing CTA: deep teal panel with layered depth */
 .sarathi-cta-section.layout-banner {
 	background: radial-gradient(80% 120% at 85% 0%, rgb(7 182 213 / .28), transparent 60%),
-	            linear-gradient(135deg, #003647, #004b61) !important;
+	            linear-gradient(135deg, #02404b, #035a69) !important;
 	color: #fff;
 }
 .sarathi-cta-section.layout-banner :is(h2, h3, p, .sarathi-cta-description) { color: #fff !important; }
-.sarathi-cta-section.layout-banner :is(.sarathi-eyebrow, [class*="eyebrow"]) { color: #8fe3f2 !important; }
+.sarathi-cta-section.layout-banner :is(.sarathi-eyebrow, [class*="eyebrow"]) { color: #a1e3f0 !important; }
 .sarathi-cta-section.layout-banner .btn, .sarathi-cta-section.layout-banner a.sarathi-btn {
 	background: #fff !important; color: var(--sal-teal) !important; border-radius: 999px; min-height: 48px; font-weight: 600;
 }
@@ -169,7 +175,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 }
 .sarathi-cta-section.layout-banner .sarathi-cta-buttons a { background: #fff !important; color: var(--sal-teal) !important; border-radius: 999px; min-height: 48px; font-weight: 600; }
 .sarathi-cta-section.layout-banner .sarathi-cta-buttons a:hover { background: #e6f7fa !important; }
-.sarathi-cta-section.layout-banner .sarathi-cta-text-wrap > :first-child:not(h2) { color: #9be7f4 !important; }
+.sarathi-cta-section.layout-banner .sarathi-cta-text-wrap > :first-child:not(h2) { color: #a1e3f0 !important; }
 
 /* "View all" outline buttons: deep teal text/border (cyan text was ~2.3:1 on white) */
 .sarathi-btn-outline-solutions { color: var(--sal-teal) !important; border-color: var(--sal-teal) !important; min-height: 48px; }
@@ -182,7 +188,7 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 .sarathi-header-toggle:focus-visible, .sarathi-launcher-btn:focus-visible, .sarathi-gate-input:focus-visible,
 .sarathi-textarea:focus-visible, .sarathi-recommend-chip-btn:focus-visible,
 .sarathi-blog-search-input:focus-visible, .sarathi-blog-cat-select:focus-visible, .sarathi-inline-edit-input:focus-visible {
-	outline: 3px solid #004b61 !important; outline-offset: 2px !important; box-shadow: 0 0 0 6px #fff !important;
+	outline: 3px solid #035a69 !important; outline-offset: 2px !important; box-shadow: 0 0 0 6px #fff !important;
 }
 
 /* Navigation touch targets: 44px rows in the mobile menu and header CTA */
@@ -195,17 +201,76 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 /* ==========================================================================
    Contrast fixes found by the all-pages scan (cyan #07b6d5 is only 2.4:1 against white)
    ========================================================================== */
-html:root { --sarathi-primary: #00697d; } /* chatbot accent: white-on-teal 6.4:1 (was cyan) */
+html:root { --sarathi-primary: #047386; } /* chatbot accent: white-on-teal 6.4:1 (was cyan) */
 .sarathi-header-cta-btn, .sarathi-job-empty-cta { background: var(--sal-teal) !important; color: #fff !important; border-color: var(--sal-teal) !important; }
-.sarathi-header-cta-btn:hover, .sarathi-job-empty-cta:hover { background: #003647 !important; }
+.sarathi-header-cta-btn:hover, .sarathi-job-empty-cta:hover { background: #02404b !important; }
 .sarathi-header-nav li.current-menu-item > a, .sarathi-header-nav li.current-menu-parent > a { color: var(--sal-teal); font-weight: 600; }
 .sarathi-footer-cta-link { color: var(--sal-cyan-text) !important; }
 .sarathi-tr-badge, .sarathi-tr-module-num, .sarathi-sol-process-card__num { color: var(--sal-cyan-text) !important; }
 .sarathi-breadcrumb-sep { color: #6b7f86; }
 
 /* Second contrast pass */
-.sarathi-chat-window .sarathi-chat-header { background: #00596b !important; }
+.sarathi-chat-window .sarathi-chat-header { background: #035a69 !important; }
 .sarathi-header-nav a[aria-current="page"], .sarathi-header-nav li.current_page_item > a { color: var(--sal-teal) !important; font-weight: 600; }
 .sarathi-sol-side-btn, .sarathi-tr-side-card .btn, .sarathi-tr-side-card a.btn-primary, .btn.btn-primary { background: var(--sal-teal) !important; color: #fff !important; border-color: var(--sal-teal) !important; }
 .sarathi-tr-side-help a { color: var(--sal-cyan-text) !important; text-decoration: underline; text-underline-offset: 3px; }
 .sarathi-breadcrumb-sep { color: #5d737a; }
+
+
+/* ==========================================================================
+   Brand palette pass: Orange #F87103 (actions, accents) + Cyan #07B6D5 (structure), with shades
+   Text colours are always the darker shades (cyan-700 #047386, orange-700 #a84a00) so contrast stays >= 4.5:1.
+   ========================================================================== */
+/* Primary actions = brand orange with dark ink text */
+body .sarathi-hero-btn-primary, body .sarathi-header-cta-btn, body .sarathi-job-empty-cta, body .sarathi-sol-side-btn, body .btn.btn-primary,
+body .sarathi-cta-section.layout-banner .sarathi-cta-buttons a, body .sarathi-gate-btn, body .sarathi-btn-primary {
+	background: var(--sal-orange) !important; color: var(--sal-on-orange) !important; border-color: var(--sal-orange) !important; font-weight: 700;
+}
+body .sarathi-hero-btn-primary:hover, body .sarathi-header-cta-btn:hover, body .sarathi-job-empty-cta:hover, body .sarathi-sol-side-btn:hover, body .btn.btn-primary:hover,
+body .sarathi-cta-section.layout-banner .sarathi-cta-buttons a:hover, body .sarathi-gate-btn:hover, body .sarathi-btn-primary:hover {
+	background: var(--sal-orange-400) !important; color: var(--sal-on-orange) !important;
+}
+/* Secondary actions = cyan outline */
+.sarathi-hero-btn-secondary, .sarathi-btn-outline-solutions { color: var(--sal-cyan-800) !important; border-color: var(--sal-cyan-800) !important; background: transparent !important; }
+.sarathi-hero-btn-secondary:hover, .sarathi-btn-outline-solutions:hover { background: var(--sal-cyan-50) !important; }
+
+/* Accents */
+.cards-grid__eyebrow::before, .sarathi-training-eyebrow::before { background: var(--sal-orange); }
+.cards-grid__eyebrow, .sarathi-training-eyebrow, .sarathi-hero-eyebrow { color: var(--sal-cyan-700) !important; }
+.cards-grid--minimal .cards-grid__item::before { color: var(--sal-orange-700); }
+.cards-grid__item:hover { border-color: var(--sal-cyan-300); }
+.sarathi-tr-badge { background: var(--sal-orange-50) !important; color: var(--sal-orange-700) !important; border-color: var(--sal-orange-200) !important; }
+.sarathi-tr-module-num, .sarathi-sol-process-card__num { color: var(--sal-orange-700) !important; }
+.sarathi-header-nav a[aria-current="page"], .sarathi-header-nav li.current_page_item > a, .sarathi-header-nav li.current-menu-item > a { color: var(--sal-cyan-800) !important; box-shadow: inset 0 -3px 0 var(--sal-orange); }
+.sarathi-header-nav a:hover { color: var(--sal-cyan-800); }
+.sarathi-solution-card__link, .sarathi-training-explore-link, .sarathi-footer-cta-link { color: var(--sal-cyan-800) !important; }
+.sarathi-tr-side-help a { color: var(--sal-orange-700) !important; }
+
+/* Section backgrounds: cyan tint for trainings, warm orange tint for "why us" */
+.sarathi-training-section { background: linear-gradient(180deg, #fff 0%, var(--sal-cyan-50) 100%); }
+.cards-grid--minimal { background: var(--sal-orange-50); }
+.cards-grid--minimal .cards-grid__item { border-color: var(--sal-orange-100) !important; }
+
+/* Hero: cyan glow with a faint orange counter-glow; headline in the deep-to-mid cyan range */
+.sarathi-hero-radial-glow { background: radial-gradient(55% 50% at 30% 35%, rgb(7 182 213 / .16), transparent 70%), radial-gradient(40% 40% at 78% 60%, rgb(248 113 3 / .08), transparent 70%) !important; }
+.sarathi-hero-gradient-text .sarathi-hero-line { background: linear-gradient(90deg, #035a69, #0592ab); -webkit-background-clip: text; background-clip: text; }
+.sarathi-hero-floating-logo-wrap { mix-blend-mode: multiply; } /* the logo file has a white background; multiply hides it */
+
+/* Closing CTA: deep cyan with an orange glow */
+.sarathi-cta-section.layout-banner { background: radial-gradient(70% 120% at 90% 0%, rgb(248 113 3 / .30), transparent 60%), radial-gradient(80% 120% at 10% 100%, rgb(7 182 213 / .25), transparent 60%), linear-gradient(135deg, #02404b, #035a69) !important; }
+
+/* Chatbot accent follows the brand */
+html:root { --sarathi-primary: #047386; --sarathi-primary-hover: #035a69; }
+.sarathi-chat-window .sarathi-chat-header { background: var(--sal-cyan-800) !important; }
+
+/* Logo: header shows the circular emblem of the supplied logo (the wordmark is live text beside it so it stays legible);
+   the footer and the favicon use the full lockup. */
+.sal-emblem { display: block; flex: none; width: 60px; height: 60px; overflow: hidden; border-radius: 50%; }
+@media (min-width: 1024px) { .sal-emblem { width: 64px; height: 64px; } }
+.sarathi-header-logo-icon.is-brand-logo { width: 88.4px !important; max-width: none !important; height: auto !important; max-height: none !important; margin: -6.6px 0 0 -15.3px; display: block; }
+@media (min-width: 1024px) { .sarathi-header-logo-icon.is-brand-logo { width: 94.3px !important; margin: -7px 0 0 -16.3px; } }
+.sarathi-footer-logo-img.is-brand-logo { width: 132px; height: auto; border-radius: 0; }
+.sal-sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Solution/training hero eyebrow: cyan-700 on the pale hero (brand cyan #07b6d5 is only 2.4:1 there) */
+.sarathi-sol-eyebrow { color: var(--sal-cyan-700) !important; }

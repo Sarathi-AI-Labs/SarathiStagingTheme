@@ -294,7 +294,7 @@ else:
 	if (!empty($custom_floating_logo)) {
 		$floating_logo_url = is_array($custom_floating_logo) ? $custom_floating_logo['url'] : $custom_floating_logo;
 	} else {
-		$floating_logo_url = $theme_uri . '/assets/images/sarathiAILabsLogo-removebg-preview.png';
+		$floating_logo_url = $theme_uri . '/assets/images/sarathi-logo-512.webp';
 	}
 	?>
 

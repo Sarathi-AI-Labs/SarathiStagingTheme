@@ -222,3 +222,17 @@ function custom_theme_resource_hints( $urls, $relation_type ) {
 	return $urls;
 }
 add_filter( 'wp_resource_hints', 'custom_theme_resource_hints', 10, 2 );
+
+/**
+ * Favicon fallback: use the brand logo when no Site Icon is set in Appearance > Customize.
+ */
+function custom_theme_favicon_fallback() {
+	if ( has_site_icon() ) {
+		return;
+	}
+	printf(
+		'<link rel="icon" type="image/webp" href="%s" />' . "\n",
+		esc_url( get_template_directory_uri() . '/assets/images/sarathi-logo-256.webp' )
+	);
+}
+add_action( 'wp_head', 'custom_theme_favicon_fallback', 5 );
