@@ -333,3 +333,12 @@ body .sarathi-btn-instagram { background: var(--sal-orange) !important; color: v
 body .sarathi-btn-instagram:hover { background: var(--sal-orange-400) !important; }
 .sarathi-insta-feed-signature { color: var(--sal-cyan-700) !important; }
 .sarathi-insta-feed-description { color: #3f5a64; }
+
+/* "Demo Instagram Feed" plugin carousel inside the Instagram section: brand arrows/dots, readable focus */
+.sarathi-instagram-feed-wrapper .ust-instagram-feed { padding-inline: 48px; }
+.sarathi-instagram-feed-wrapper .ust-ig-image { border-radius: var(--sal-radius); box-shadow: var(--sal-shadow-1); }
+.sarathi-instagram-feed-wrapper .ust-ig-prev, .sarathi-instagram-feed-wrapper .ust-ig-next { width: 44px; height: 44px; color: var(--sal-cyan-800); border: 2px solid var(--sal-cyan-800); box-shadow: none; }
+.sarathi-instagram-feed-wrapper .ust-ig-prev:hover, .sarathi-instagram-feed-wrapper .ust-ig-next:hover { background: var(--sal-orange); border-color: var(--sal-orange); color: var(--sal-on-orange); }
+.sarathi-instagram-feed-wrapper .ust-ig-dot { background: var(--sal-cyan-200); }
+.sarathi-instagram-feed-wrapper .ust-ig-dot.is-active { background: var(--sal-orange); }
+@media (max-width: 767px) { .sarathi-instagram-feed-wrapper .ust-instagram-feed { padding-inline: 44px; } }
