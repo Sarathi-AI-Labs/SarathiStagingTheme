@@ -114,45 +114,46 @@ $available_menu_cols = array(
 		'title'     => get_field( 'footer_menu_col_1_title', 'option' ) ? get_field( 'footer_menu_col_1_title', 'option' ) : 'Company',
 		'menu'      => get_field( 'footer_menu_col_1', 'option' ),
 		'fallbacks' => array(
-			array( 'title' => 'About Us', 'url' => '/about' ),
-			array( 'title' => 'Careers', 'url' => '/jobs' ),
-			array( 'title' => 'Blog', 'url' => '/blog' ),
-			array( 'title' => 'Case Studies', 'url' => '/case-studies' ),
-			array( 'title' => 'Contact', 'url' => '/contact' ),
+			array( 'title' => 'About Us', 'url' => '/about/' ),
+			array( 'title' => 'Careers', 'url' => '/career/' ),
+			array( 'title' => 'Blog', 'url' => '/blog/' ),
+			array( 'title' => 'Contact', 'url' => '/contact/' ),
 		),
 	),
 	2 => array(
 		'title'     => get_field( 'footer_menu_col_2_title', 'option' ) ? get_field( 'footer_menu_col_2_title', 'option' ) : 'Services',
 		'menu'      => get_field( 'footer_menu_col_2', 'option' ),
 		'fallbacks' => array(
-			array( 'title' => 'AI Engineering', 'url' => '/services/ai-engineering' ),
-			array( 'title' => 'Test Automation', 'url' => '/services/test-automation' ),
-			array( 'title' => 'Agentic AI Solutions', 'url' => '/services/agentic-ai' ),
-			array( 'title' => 'Cloud & DevOps', 'url' => '/services/cloud-devops' ),
-			array( 'title' => 'Data & Analytics', 'url' => '/services/data-analytics' ),
+			array( 'title' => 'Test Automation', 'url' => '/services/' ),
+			array( 'title' => 'Web Development', 'url' => '/services/' ),
+			array( 'title' => 'Agentic AI Solutions', 'url' => '/services/' ),
+			array( 'title' => 'Corporate Training', 'url' => '/services/' ),
 		),
 	),
 	3 => array(
 		'title'     => get_field( 'footer_menu_col_3_title', 'option' ) ? get_field( 'footer_menu_col_3_title', 'option' ) : 'Solutions',
 		'menu'      => get_field( 'footer_menu_col_3', 'option' ),
 		'fallbacks' => array(
-			array( 'title' => 'AI-Powered Test Automation', 'url' => '/solutions/ai-test-automation' ),
-			array( 'title' => 'Agentic AI Workflows', 'url' => '/solutions/agentic-workflows' ),
-			array( 'title' => 'Intelligent Data Solutions', 'url' => '/solutions/intelligent-data' ),
+			array( 'title' => 'AI-Powered Test Automation', 'url' => '/solutions/548/' ),
+			array( 'title' => 'Agentic AI Workflows', 'url' => '/solutions/agentic-ai-workflows/' ),
+			array( 'title' => 'AI-Powered Business Automation', 'url' => '/solutions/ai-powered-business-automation/' ),
+			array( 'title' => 'AI Strategy & Transformation', 'url' => '/solutions/ai-strategy-transformation/' ),
 		),
 	),
 	4 => array(
 		'title'     => get_field( 'footer_menu_col_4_title', 'option' ) ? get_field( 'footer_menu_col_4_title', 'option' ) : 'Resources',
 		'menu'      => get_field( 'footer_menu_col_4', 'option' ),
 		'fallbacks' => array(
-			array( 'title' => 'Trainings', 'url' => '/resources/trainings' ),
-			array( 'title' => 'Blog', 'url' => '/blog' ),
-			array( 'title' => 'Case Studies', 'url' => '/case-studies' ),
-			array( 'title' => 'Privacy Policy', 'url' => '/privacy-policy' ),
-			array( 'title' => 'Terms & Conditions', 'url' => '/terms-and-conditions' ),
+			array( 'title' => 'Trainings', 'url' => '/trainings/' ),
+			array( 'title' => 'Blog', 'url' => '/blog/' ),
 		),
 	),
 );
+
+// Only link a privacy policy when WordPress has a published one.
+if ( function_exists( 'get_privacy_policy_url' ) && get_privacy_policy_url() ) {
+	$available_menu_cols[4]['fallbacks'][] = array( 'title' => 'Privacy Policy', 'url' => get_privacy_policy_url() );
+}
 
 // Calculate how many menu columns to display based on footer_column_count
 // 3 columns: Brand + 1 Menu + CTA
@@ -240,7 +241,7 @@ $footer_copyright = str_replace( '{year}', gmdate( 'Y' ), $footer_copyright );
 				?>
 				<div class="sarathi-footer-col sarathi-footer-col-menu">
 					<?php if ( ! empty( $col_title ) ) : ?>
-						<h3 class="sarathi-footer-col-title"><?php echo esc_html( $col_title ); ?></h3>
+						<h2 class="sarathi-footer-col-title"><?php echo esc_html( $col_title ); ?></h2>
 					<?php endif; ?>
 
 					<?php
@@ -281,7 +282,7 @@ $footer_copyright = str_replace( '{year}', gmdate( 'Y' ), $footer_copyright );
 			<!-- Last Column: Book a Consultation -->
 			<div class="sarathi-footer-col sarathi-footer-col-cta">
 				<?php if ( ! empty( $footer_cta_title ) ) : ?>
-					<h3 class="sarathi-footer-col-title"><?php echo esc_html( $footer_cta_title ); ?></h3>
+					<h2 class="sarathi-footer-col-title"><?php echo esc_html( $footer_cta_title ); ?></h2>
 				<?php endif; ?>
 
 				<?php if ( ! empty( $footer_cta_description ) ) : ?>

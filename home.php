@@ -123,9 +123,9 @@ $archive_render = custom_theme_render_archive_flexible_content( 'blog' );
 							<line x1="21" y1="21" x2="16.65" y2="16.65"></line>
 						</svg>
 					</div>
-					<h3>
+					<h2>
 						<?php esc_html_e( 'No Articles Found', 'custom-theme' ); ?>
-					</h3>
+					</h2>
 					<p>
 						<?php esc_html_e( 'We couldn\'t find any articles matching your search criteria. Try adjusting your search term or category filter.', 'custom-theme' ); ?>
 					</p>

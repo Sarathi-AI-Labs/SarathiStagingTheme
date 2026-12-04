@@ -187,3 +187,25 @@ select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
 
 /* Navigation touch targets: 44px rows in the mobile menu and header CTA */
 .sarathi-header-nav a, .sarathi-header-cta-btn { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Eyebrows on light sections: use the AA teal (the cyan token is ~2.3:1 on white) */
+.sarathi-intro-text [class*="eyebrow"], .sarathi-imagetext-section [class*="eyebrow"], .sarathi-form-section [class*="eyebrow"],
+.sarathi-solution-detail [class*="eyebrow"], .sarathi-testimonials [class*="eyebrow"], .sarathi-faq-section [class*="eyebrow"] { color: var(--sal-cyan-text) !important; }
+
+/* ==========================================================================
+   Contrast fixes found by the all-pages scan (cyan #07b6d5 is only 2.4:1 against white)
+   ========================================================================== */
+html:root { --sarathi-primary: #00697d; } /* chatbot accent: white-on-teal 6.4:1 (was cyan) */
+.sarathi-header-cta-btn, .sarathi-job-empty-cta { background: var(--sal-teal) !important; color: #fff !important; border-color: var(--sal-teal) !important; }
+.sarathi-header-cta-btn:hover, .sarathi-job-empty-cta:hover { background: #003647 !important; }
+.sarathi-header-nav li.current-menu-item > a, .sarathi-header-nav li.current-menu-parent > a { color: var(--sal-teal); font-weight: 600; }
+.sarathi-footer-cta-link { color: var(--sal-cyan-text) !important; }
+.sarathi-tr-badge, .sarathi-tr-module-num, .sarathi-sol-process-card__num { color: var(--sal-cyan-text) !important; }
+.sarathi-breadcrumb-sep { color: #6b7f86; }
+
+/* Second contrast pass */
+.sarathi-chat-window .sarathi-chat-header { background: #00596b !important; }
+.sarathi-header-nav a[aria-current="page"], .sarathi-header-nav li.current_page_item > a { color: var(--sal-teal) !important; font-weight: 600; }
+.sarathi-sol-side-btn, .sarathi-tr-side-card .btn, .sarathi-tr-side-card a.btn-primary, .btn.btn-primary { background: var(--sal-teal) !important; color: #fff !important; border-color: var(--sal-teal) !important; }
+.sarathi-tr-side-help a { color: var(--sal-cyan-text) !important; text-decoration: underline; text-underline-offset: 3px; }
+.sarathi-breadcrumb-sep { color: #5d737a; }
