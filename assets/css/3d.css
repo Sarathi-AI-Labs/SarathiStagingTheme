@@ -74,6 +74,20 @@
 .sal-cube i:nth-child(5) { transform: rotateX(90deg) translateZ(28px); background: linear-gradient(145deg, rgb(127 223 240 / .9), rgb(7 182 213 / .9)); }
 .sal-cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(28px); }
 
+/* slider: stages sit on top of each other, the active one is visible */
+.sal-scene-wrap { position: relative; }
+.sal-scene .sal-stage { opacity: 0; visibility: hidden; transition: opacity .7s ease, visibility 0s linear .7s; }
+.sal-scene .sal-stage.is-active { opacity: 1; visibility: visible; transition: opacity .7s ease, visibility 0s; }
+.sal-dots { display: flex; justify-content: center; gap: 10px; margin-top: 14px; position: relative; z-index: 5; }
+.sal-dot { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: #bfe4ec; box-shadow: 0 2px 0 #9ccfda, inset 0 1px 0 #fff; transition: width .3s ease, background .3s ease; }
+.sal-dot.is-active { width: 34px; border-radius: 8px; background: linear-gradient(180deg, #ff9a48, var(--d-orange)); box-shadow: 0 2px 0 var(--d-orange-d), inset 0 1px 0 rgb(255 255 255 / .5); }
+.sal-dot:focus-visible { outline: 3px solid var(--d-cyan-dd); outline-offset: 3px; }
+.sal-bars { display: flex; align-items: flex-end; gap: 8px; height: 62px; padding: 2px 4px 0; }
+.sal-bars b { flex: 1; height: var(--h, 60%); border-radius: 6px 6px 3px 3px; background: linear-gradient(180deg, #7fdff0, var(--d-cyan)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .6); }
+.sal-bars b:nth-child(2n) { background: linear-gradient(180deg, #ffbc84, var(--d-orange)); }
+.sal-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+.sal-tabs b { height: 10px; flex: 1; border-radius: 6px; background: #cfeff6; } .sal-tabs b:first-child { background: linear-gradient(90deg, #ffbc84, var(--d-orange)); }
+
 /* entrance + ambient motion (only when motion is allowed) */
 @media (prefers-reduced-motion: no-preference) {
 	@keyframes sal-sway { from { transform: rotateX(10deg) rotateY(-22deg) rotateZ(1deg); } to { transform: rotateX(8deg) rotateY(-14deg) rotateZ(0deg); } }
@@ -192,17 +206,23 @@ body .sarathi-hero-btn-secondary:active, body .sarathi-btn-outline-solutions:act
    ========================================================================== */
 .sarathi-inner-banner-wrapper { position: relative; }
 @media (min-width: 992px) {
-	.sarathi-inner-banner-wrapper::before { content: ""; position: absolute; z-index: 3; right: 4%; bottom: -18px; width: min(30vw, 300px); height: 150px; border-radius: 22px; pointer-events: none;
-		background: linear-gradient(135deg, rgb(255 255 255 / .8), rgb(255 255 255 / .32)); border: 1px solid rgb(255 255 255 / .9); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+	.sal-hero-glass { position: absolute; z-index: 3; right: 4%; bottom: -18px; width: min(30vw, 300px); min-height: 150px; padding: 20px 22px; border-radius: 22px; display: flex; flex-direction: column; justify-content: center; gap: 8px;
+		background: linear-gradient(135deg, rgb(255 255 255 / .92), rgb(255 255 255 / .7)); border: 1px solid rgb(255 255 255 / .9); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
 		box-shadow: 0 40px 50px -30px rgb(2 64 75 / .6), inset 0 1px 0 #fff; transform: perspective(900px) rotateY(-14deg) rotateX(6deg); }
+	.sal-hero-glass__label { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #046b7c; }
+	.sal-hero-glass__text { margin: 0; font-size: 1.05rem; line-height: 1.35; font-weight: 700; color: #0d2a31; }
+	.sal-hero-glass__link { font-size: .9rem; font-weight: 700; color: #b34e00; text-decoration: none; }
+	.sal-hero-glass__link:hover, .sal-hero-glass__link:focus-visible { text-decoration: underline; }
 	.sarathi-inner-banner-wrapper::after { content: ""; position: absolute; z-index: 3; right: 20%; top: 8%; width: 84px; height: 84px; border-radius: 50%; pointer-events: none;
 		background: radial-gradient(circle at 32% 28%, #fff2e5 0%, #ffbf8b 26%, var(--d-orange) 64%, #a84a00 100%); box-shadow: 0 30px 30px -14px rgb(179 78 0 / .55), inset -9px -11px 16px rgb(127 56 0 / .3); }
 }
+.sal-hero-glass { display: none; }
+@media (min-width: 992px) { .sal-hero-glass { display: flex; } }
 .sarathi-inner-page-banner { overflow: visible; }
 .sarathi-inner-page-banner .sarathi-inner-banner-text-content { position: relative; z-index: 4; }
 @media (prefers-reduced-motion: no-preference) {
 	.sarathi-inner-banner-wrapper::after { animation: sal-drift 6s ease-in-out infinite alternate; }
-	.sarathi-inner-banner-wrapper::before { animation: sal-drift 8s ease-in-out infinite alternate-reverse; }
+	.sal-hero-glass { animation: sal-drift 8s ease-in-out infinite alternate-reverse; }
 }
 
 /* ==========================================================================

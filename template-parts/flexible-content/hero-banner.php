@@ -177,6 +177,13 @@ elseif ('inner_page' === $hero_version):
 					</div>
 				<?php endif; ?>
 
+				<?php // Glass card in front of the banner image: real content instead of an empty plate. ?>
+				<div class="sal-hero-glass">
+					<span class="sal-hero-glass__label"><?php esc_html_e( 'Sarathi AI Labs', 'custom-theme' ); ?></span>
+					<p class="sal-hero-glass__text"><?php esc_html_e( 'Practical AI, built around your business.', 'custom-theme' ); ?></p>
+					<a class="sal-hero-glass__link" href="<?php echo esc_url( home_url( '/book-consultation/' ) ); ?>"><?php esc_html_e( 'Book a consultation', 'custom-theme' ); ?> <span aria-hidden="true">→</span></a>
+				</div>
+
 			</div>
 		</div>
 	</section>
@@ -391,9 +398,10 @@ else:
 
 			</div>
 
-			<?php // Decorative 3D scene (CSS only, hidden from assistive technology). ?>
-			<div class="sal-scene" aria-hidden="true">
-				<div class="sal-stage">
+			<?php // Decorative 3D scenes (CSS only, hidden from assistive technology) in a small slider; the dots below are real buttons. ?>
+			<div class="sal-scene-wrap">
+				<div class="sal-scene" aria-hidden="true">
+				<div class="sal-stage is-active" data-slide="0">
 					<div class="sal-floor"></div>
 					<div class="sal-card sal-card--flow">
 						<div class="sal-card__head"><i class="fa-solid fa-diagram-project"></i><span>Agentic workflow</span></div>
@@ -424,6 +432,103 @@ else:
 					<div class="sal-orb sal-orb--orange"></div>
 					<div class="sal-ring"></div>
 					<div class="sal-cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+				</div>
+				<div class="sal-stage" data-slide="1">
+					<div class="sal-floor"></div>
+					<div class="sal-card sal-card--flow">
+						<div class="sal-card__head"><i class="fa-solid fa-globe"></i><span>Website development</span></div>
+						<div class="sal-flow">
+							<div class="sal-node"><i class="fa-solid fa-pen-ruler"></i><span>Design</span></div>
+							<div class="sal-link"></div>
+							<div class="sal-node"><i class="fa-solid fa-code"></i><span>Build</span></div>
+							<div class="sal-link"></div>
+							<div class="sal-node sal-node--human"><i class="fa-solid fa-rocket"></i><span>Launch</span></div>
+						</div>
+					</div>
+					<div class="sal-card sal-card--tests">
+						<div class="sal-card__head"><i class="fa-solid fa-gauge-high"></i><span>Fast &amp; accessible</span></div>
+						<ul class="sal-rows">
+							<li><i class="fa-solid fa-circle-check"></i><b style="--w:84%"></b></li>
+							<li><i class="fa-solid fa-circle-check"></i><b style="--w:66%"></b></li>
+							<li><i class="fa-solid fa-circle-check"></i><b style="--w:90%"></b></li>
+							<li><i class="fa-solid fa-circle-check"></i><b style="--w:58%"></b></li>
+						</ul>
+					</div>
+					<div class="sal-card sal-card--chat">
+						<div class="sal-card__head"><i class="fa-solid fa-mobile-screen"></i><span>Mobile first</span></div>
+						<div class="sal-tabs"><b></b><b></b><b></b></div>
+						<div class="sal-bubble sal-bubble--in"></div>
+					</div>
+					<div class="sal-orb sal-orb--cyan"></div>
+					<div class="sal-orb sal-orb--orange"></div>
+					<div class="sal-ring"></div>
+				</div>
+				<div class="sal-stage" data-slide="2">
+					<div class="sal-floor"></div>
+					<div class="sal-card sal-card--flow">
+						<div class="sal-card__head"><i class="fa-solid fa-cubes"></i><span>Custom applications</span></div>
+						<div class="sal-flow">
+							<div class="sal-node"><i class="fa-solid fa-database"></i><span>Data</span></div>
+							<div class="sal-link"></div>
+							<div class="sal-node"><i class="fa-solid fa-gears"></i><span>Logic</span></div>
+							<div class="sal-link"></div>
+							<div class="sal-node sal-node--human"><i class="fa-solid fa-window-maximize"></i><span>Interface</span></div>
+						</div>
+					</div>
+					<div class="sal-card sal-card--tests">
+						<div class="sal-card__head"><i class="fa-solid fa-user-shield"></i><span>Role-based access</span></div>
+						<ul class="sal-rows">
+							<li><i class="fa-solid fa-circle-check"></i><b style="--w:72%"></b></li>
+							<li><i class="fa-solid fa-circle-check"></i><b style="--w:86%"></b></li>
+							<li><i class="fa-solid fa-circle-check"></i><b style="--w:60%"></b></li>
+							<li><i class="fa-solid fa-circle-check"></i><b style="--w:78%"></b></li>
+						</ul>
+					</div>
+					<div class="sal-card sal-card--chat">
+						<div class="sal-card__head"><i class="fa-solid fa-chart-simple"></i><span>Live dashboard</span></div>
+						<div class="sal-bars"><b style="--h:46%"></b><b style="--h:72%"></b><b style="--h:58%"></b><b style="--h:90%"></b><b style="--h:66%"></b></div>
+					</div>
+					<div class="sal-orb sal-orb--cyan"></div>
+					<div class="sal-orb sal-orb--orange"></div>
+					<div class="sal-ring"></div>
+				</div>
+				<div class="sal-stage" data-slide="3">
+					<div class="sal-floor"></div>
+					<div class="sal-card sal-card--flow">
+						<div class="sal-card__head"><i class="fa-solid fa-wand-magic-sparkles"></i><span>Custom automations</span></div>
+						<div class="sal-flow">
+							<div class="sal-node"><i class="fa-solid fa-bolt"></i><span>Trigger</span></div>
+							<div class="sal-link"></div>
+							<div class="sal-node"><i class="fa-solid fa-gears"></i><span>Process</span></div>
+							<div class="sal-link"></div>
+							<div class="sal-node sal-node--human"><i class="fa-solid fa-user-check"></i><span>Review</span></div>
+						</div>
+					</div>
+					<div class="sal-card sal-card--tests">
+						<div class="sal-card__head"><i class="fa-solid fa-list-check"></i><span>Hands-off tasks</span></div>
+						<ul class="sal-rows">
+							<li><i class="fa-solid fa-circle-check"></i><b style="--w:80%"></b></li>
+							<li><i class="fa-solid fa-circle-check"></i><b style="--w:62%"></b></li>
+							<li><i class="fa-solid fa-circle-check"></i><b style="--w:88%"></b></li>
+							<li><i class="fa-solid fa-circle-check"></i><b style="--w:54%"></b></li>
+						</ul>
+					</div>
+					<div class="sal-card sal-card--chat">
+						<div class="sal-card__head"><i class="fa-solid fa-bell"></i><span>Notifications</span></div>
+						<div class="sal-bubble sal-bubble--in"></div>
+						<div class="sal-bubble sal-bubble--out"></div>
+						<div class="sal-typing"><i></i><i></i><i></i></div>
+					</div>
+					<div class="sal-orb sal-orb--cyan"></div>
+					<div class="sal-orb sal-orb--orange"></div>
+					<div class="sal-ring"></div>
+				</div>
+				</div>
+				<div class="sal-dots" role="group" aria-label="Hero slides">
+				<button type="button" class="sal-dot is-active" data-go="0" aria-label="Show slide 1 of 4: AI workflows and testing" aria-current="true"></button>
+				<button type="button" class="sal-dot" data-go="1" aria-label="Show slide 2 of 4: Website development"></button>
+				<button type="button" class="sal-dot" data-go="2" aria-label="Show slide 3 of 4: Custom applications"></button>
+				<button type="button" class="sal-dot" data-go="3" aria-label="Show slide 4 of 4: Custom automations"></button>
 				</div>
 			</div>
 		</div>
