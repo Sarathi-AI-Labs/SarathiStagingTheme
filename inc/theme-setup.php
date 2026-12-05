@@ -321,3 +321,12 @@ function custom_theme_enqueue_animations() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'custom_theme_enqueue_animations', 30 );
+
+/** Home hero scene slider (only loaded on the front page). */
+function custom_theme_enqueue_hero_slides() {
+	$file = get_template_directory() . '/assets/js/hero-slides.js';
+	if ( is_front_page() && file_exists( $file ) ) {
+		wp_enqueue_script( 'custom-theme-hero-slides', get_template_directory_uri() . '/assets/js/hero-slides.js', array(), filemtime( $file ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'custom_theme_enqueue_hero_slides', 31 );
