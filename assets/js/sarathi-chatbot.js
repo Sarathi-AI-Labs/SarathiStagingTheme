@@ -1005,7 +1005,7 @@
     if (q.includes('advisor') || q.includes('contact') || q.includes('talk') || q.includes('human') || q.includes('phone') || q.includes('email') || q.includes('call')) {
       return {
         category: 'Contact',
-        text: `Our technical advisory team is ready to assist you. You can reach us directly at **contact@sarathiai.com** or book a consultation.\n\nWould you like us to schedule a call with a specialist?`,
+        text: `Our technical advisory team is ready to assist you. You can reach us directly at **support@sarathiailabs.com** or book a consultation.\n\nWould you like us to schedule a call with a specialist?`,
         chips: [
           'How can I schedule a consultation?',
           'Can we set up a Google Meet or Zoom discussion?',
