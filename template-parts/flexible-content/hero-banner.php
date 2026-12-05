@@ -177,6 +177,13 @@ elseif ('inner_page' === $hero_version):
 					</div>
 				<?php endif; ?>
 
+				<?php // Glass card in front of the banner image: real content instead of an empty plate. ?>
+				<div class="sal-hero-glass">
+					<span class="sal-hero-glass__label"><?php esc_html_e( 'Sarathi AI Labs', 'custom-theme' ); ?></span>
+					<p class="sal-hero-glass__text"><?php esc_html_e( 'Practical AI, built around your business.', 'custom-theme' ); ?></p>
+					<a class="sal-hero-glass__link" href="<?php echo esc_url( home_url( '/book-consultation/' ) ); ?>"><?php esc_html_e( 'Book a consultation', 'custom-theme' ); ?> <span aria-hidden="true">→</span></a>
+				</div>
+
 			</div>
 		</div>
 	</section>
