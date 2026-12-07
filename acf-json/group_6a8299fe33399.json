@@ -3070,6 +3070,16 @@
                             "type": "text",
                             "instructions": "Text to show in cursive at the bottom",
                             "default_value": "Same purpose. More stories."
+                        },
+                        {
+                            "key": "field_insta_feed_shortcode",
+                            "label": "Feed Shortcode",
+                            "name": "feed_shortcode",
+                            "type": "text",
+                            "instructions": "Enter the Instagram feed shortcode (e.g. [instagram-feed feed=1] or [ust_instagram_feed mode=\"latest\" count=\"8\"]). Leave blank to auto-detect an active feed plugin.",
+                            "required": 0,
+                            "default_value": "",
+                            "placeholder": "[instagram-feed feed=1]"
                         }
                     ]
                 },
@@ -3428,5 +3438,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1789042311
+    "modified": 1796657552
 }
